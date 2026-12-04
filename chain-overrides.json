@@ -549,5 +549,9 @@
   "69797": {
     "sourcifyName": "OysBio Chain",
     "rpc": ["https://rpc.oys.bio"]
+  },
+  "731": {
+    "sourcifyName": "Telcoin Network Mainnet",
+    "rpc": ["https://vxyyv5.telcoin.network"]
   }
 }
