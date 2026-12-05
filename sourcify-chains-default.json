@@ -371,8 +371,8 @@
     ],
     "rpc": [
       "https://rpc.syscoin.org",
-      "https://57.rpc.thirdweb.com",
-      "https://syscoin-evm.publicnode.com"
+      "https://syscoin-evm.publicnode.com",
+      "https://57.rpc.thirdweb.com"
     ]
   },
   "61": {
@@ -445,8 +445,7 @@
     "sourcifyName": "Astar Shibuya",
     "supported": true,
     "discoveredBy": [
-      "blockscout",
-      "quicknode"
+      "blockscout"
     ],
     "fetchContractCreationTxUsing": {
       "blockscoutApi": {
@@ -455,13 +454,9 @@
       }
     },
     "rpc": [
-      {
-        "type": "APIKeyRPC",
-        "url": "https://{SUBDOMAIN}.joc-mainnet.quiknode.pro/{API_KEY}/",
-        "apiKeyEnvName": "QUICKNODE_API_KEY",
-        "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
-        "traceSupport": "debug_traceTransaction"
-      }
+      "https://rpc-1.japanopenchain.org:8545",
+      "https://rpc-2.japanopenchain.org:8545",
+      "https://rpc-3.japanopenchain.org"
     ]
   },
   "82": {
@@ -766,7 +761,7 @@
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/polygon/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "traceSupport": "trace_transaction"
       },
       {
         "type": "APIKeyRPC",
@@ -1250,8 +1245,15 @@
     "sourcifyName": "Cronos Testnet",
     "supported": true,
     "discoveredBy": [
+      "blockscout",
       "drpc"
     ],
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": {
+        "url": "https://cronos-testnet.blockscout.com/",
+        "proApi": true
+      }
+    },
     "rpc": [
       {
         "type": "APIKeyRPC",
@@ -2698,8 +2700,7 @@
       }
     },
     "rpc": [
-      "https://rpc-1.testnet.orbinum.io",
-      "https://rpc-2.testnet.orbinum.io"
+      "https://rpc.testnet.orbinum.io"
     ]
   },
   "2741": {
@@ -3669,18 +3670,9 @@
   },
   "9280": {
     "sourcifyName": "Rabbit Chain Testnet",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "chain-overrides"
-    ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://explorer-testnet.rabbitchain.org/",
-        "proApi": false
-      }
-    },
-    "rpc": [
-      "https://rpc-testnet.rabbitchain.org"
     ]
   },
   "9700": {
@@ -4049,21 +4041,13 @@
     "sourcifyName": "0G Galileo Testnet",
     "supported": true,
     "discoveredBy": [
-      "drpc",
-      "quicknode"
+      "drpc"
     ],
     "rpc": [
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/0g-galileo-testnet/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      },
-      {
-        "type": "APIKeyRPC",
-        "url": "https://{SUBDOMAIN}.0g-galileo.quiknode.pro/{API_KEY}/",
-        "apiKeyEnvName": "QUICKNODE_API_KEY",
-        "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
         "traceSupport": "debug_traceTransaction"
       }
     ]
@@ -4072,21 +4056,13 @@
     "sourcifyName": "0G Mainnet",
     "supported": true,
     "discoveredBy": [
-      "drpc",
-      "quicknode"
+      "drpc"
     ],
     "rpc": [
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/0g-mainnet/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      },
-      {
-        "type": "APIKeyRPC",
-        "url": "https://{SUBDOMAIN}.0g-mainnet.quiknode.pro/{API_KEY}/",
-        "apiKeyEnvName": "QUICKNODE_API_KEY",
-        "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
         "traceSupport": "debug_traceTransaction"
       }
     ]
@@ -4231,6 +4207,21 @@
     "supported": false,
     "discoveredBy": [
       "deprecated"
+    ]
+  },
+  "29032": {
+    "sourcifyName": "Alpen",
+    "supported": true,
+    "discoveredBy": [
+      "drpc"
+    ],
+    "rpc": [
+      {
+        "type": "APIKeyRPC",
+        "url": "https://lb.drpc.live/alpen/{API_KEY}",
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "trace_transaction"
+      }
     ]
   },
   "31611": {
@@ -4852,6 +4843,16 @@
       "https://rpc.ankr.com/electroneum"
     ]
   },
+  "52401": {
+    "sourcifyName": "Quinvium",
+    "supported": true,
+    "discoveredBy": [
+      "additional-chains"
+    ],
+    "rpc": [
+      "https://rpc.quinvium.com"
+    ]
+  },
   "53302": {
     "sourcifyName": "Superseed Sepolia Testnet",
     "supported": true,
@@ -5083,6 +5084,16 @@
     "rpc": [
       "https://rpc1.cheesescan.com",
       "https://rpc2.cheesescan.com"
+    ]
+  },
+  "69797": {
+    "sourcifyName": "OysBio Chain",
+    "supported": true,
+    "discoveredBy": [
+      "chain-overrides"
+    ],
+    "rpc": [
+      "https://rpc.oys.bio"
     ]
   },
   "71401": {
@@ -5949,16 +5960,9 @@
   },
   "424242": {
     "sourcifyName": "Fastex Chain testnet",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "drpc"
-    ],
-    "rpc": [
-      {
-        "type": "APIKeyRPC",
-        "url": "https://lb.drpc.live/qms-stagenet/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
-      }
     ]
   },
   "432201": {
