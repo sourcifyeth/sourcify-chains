@@ -549,5 +549,12 @@
   "69797": {
     "sourcifyName": "OysBio Chain",
     "rpc": ["https://rpc.oys.bio"]
+  },
+  "60531373273": {
+    "sourcifyName": "Latheon Testnet",
+    "rpc": ["https://rpc.testnet.latheon.xyz"],
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": { "url": "https://explorer.testnet.latheon.xyz/" }
+    }
   }
 }
