@@ -47,4 +47,34 @@ describe("buildRoutescanChains", () => {
     );
     assert.deepEqual(chains.get(43114), { type: "mainnet" });
   });
+
+  it("takes the testnet type when only the testnet item has publicApi: true", () => {
+    // The filter runs before the mainnet precedence, so the mainnet item
+    // without API does not win over the testnet item with API
+    const chains = buildRoutescanChains(
+      vanity("1", "43114"),
+      {
+        items: [
+          { chainId: "1", publicApi: true },
+          { chainId: "43114", publicApi: false },
+        ],
+      },
+      { items: [{ chainId: "43114", publicApi: true }] },
+    );
+    assert.deepEqual(chains.get(43114), { type: "testnet" });
+  });
+
+  it("throws when no chain is left", () => {
+    // e.g. Routescan renames the publicApi field: every item is skipped. An
+    // empty map would remove routescanApi from every chain, so the run fails.
+    assert.throws(
+      () =>
+        buildRoutescanChains(
+          vanity("1", "11155111"),
+          { items: [{ chainId: "1" }] },
+          { items: [{ chainId: "11155111" }] },
+        ),
+      /did not contain any chain that the API serves/,
+    );
+  });
 });
