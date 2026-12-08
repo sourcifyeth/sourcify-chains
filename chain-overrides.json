@@ -556,5 +556,9 @@
     "fetchContractCreationTxUsing": {
       "blockscoutApi": { "url": "https://explorer.testnet.latheon.xyz/" }
     }
+  },
+  "731": {
+    "sourcifyName": "Telcoin Network Mainnet",
+    "rpc": ["https://vxyyv5.telcoin.network"]
   }
 }
