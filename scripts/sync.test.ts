@@ -1128,6 +1128,27 @@ describe("buildPrDescription", () => {
 // Etherscan API key entries
 // ---------------------------------------------------------------------------
 
+describe("diffSnapshots: etherscanApi.apiKeyEnvName", () => {
+  const withKey = (apiKeyEnvName: string) =>
+    chain({ discoveredBy: ["drpc", "etherscan"], etherscanApi: { supported: true, apiKeyEnvName } });
+
+  it("a changed name is an immediate change", () => {
+    const { addDescriptions, reductiveChanges } = diffSnapshots(
+      { "1": withKey("ETHERSCAN_API_KEY") },
+      { "1": withKey("ETHERSCAN_API_KEY_MAINNET") },
+    );
+    assert.deepEqual(addDescriptions, [
+      "Changed etherscanApi.apiKeyEnvName for chain 1 (Test Chain): ETHERSCAN_API_KEY → ETHERSCAN_API_KEY_MAINNET",
+    ]);
+    assert.deepEqual(reductiveChanges, []);
+  });
+
+  it("the same name is no change", () => {
+    const snap = { "1": withKey("ETHERSCAN_API_KEY") };
+    assert.deepEqual(diffSnapshots(snap, snap).addDescriptions, []);
+  });
+});
+
 describe("dropEtherscanKeysWithoutSupport", () => {
   const withEtherscan = (name: string, apiKeyEnvName: string) =>
     chain({ sourcifyName: name, discoveredBy: ["drpc", "etherscan"], etherscanApi: { supported: true, apiKeyEnvName } });
@@ -1176,6 +1197,19 @@ describe("dropEtherscanKeysWithoutSupport", () => {
       result.dropped.map((d) => d.chainId),
       [81457],
     );
+  });
+
+  it("the chain lost its RPCs but Etherscan still lists it → the entry stays", () => {
+    // The generator writes a chain without a working RPC without etherscanApi
+    const noRpc: Snapshot = {
+      "1": baseline["1"],
+      "81457": chain({ sourcifyName: "Blast", supported: false, discoveredBy: ["drpc", "etherscan"] }),
+    };
+    const output = buildStabilizedOutput(baseline, noRpc, pendingRemoval(5));
+    assert.equal(output["81457"].etherscanApi, undefined);
+    const result = dropEtherscanKeysWithoutSupport(baseline, output, apiKeys);
+    assert.deepEqual(result.dropped, []);
+    assert.deepEqual(result.apiKeys, apiKeys);
   });
 
   it("another chain still uses the env var name → envNameStillUsed", () => {

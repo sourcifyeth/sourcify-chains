@@ -250,7 +250,9 @@ Every chain of the Etherscan registry needs an entry in `etherscan-api-keys.json
 
 `npm run check:etherscan-keys` compares `sourcify-chains-default.json` with `etherscan-api-keys.json`. It fails when a chain of the Etherscan registry has no entry, or when a value is not `ETHERSCAN_API_KEY` or `ETHERSCAN_API_KEY_<NAME>`. It runs in CI on every PR. The bot's regeneration PR does not start CI, so the generate workflow sets the result as the commit status `etherscan-api-keys` on that PR. When it fails there, add the entry on `main` in a separate PR: the push starts the generate workflow, which updates the regeneration PR.
 
-When Etherscan drops a chain, the removal of `etherscanApi` goes through the stability filter like every other removal. In the run that includes the removal, the sync step also removes the chain's entry from `etherscan-api-keys.json`, and the regeneration PR lists it. If no chain uses a dedicated name any more, its secret can be deleted. Keep this order: first remove the environment variable from every service that refers to it, then delete the secret. A service that refers to a deleted secret cannot start new instances.
+A change of an entry on `main` (for example from the shared key to a dedicated key) reaches `sourcify-chains-default.json` the same way: the push starts the generate workflow, and the regeneration PR lists the changed `apiKeyEnvName`.
+
+When Etherscan drops a chain (the chain has no `etherscanApi` and no `etherscan` in `discoveredBy` any more), the removal of `etherscanApi` goes through the stability filter like every other removal. In the run that includes the removal, the sync step also removes the chain's entry from `etherscan-api-keys.json`, and the regeneration PR lists it. If no chain uses a dedicated name any more, its secret can be deleted. Keep this order: first remove the environment variable from every service that refers to it, then delete the secret. A service that refers to a deleted secret cannot start new instances.
 
 ## Stability filtering (sync step)
 

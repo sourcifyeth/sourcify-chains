@@ -132,10 +132,10 @@ jobs:
           # result of the Etherscan API key check is set as a commit status.
           if npm run --silent check:etherscan-keys; then
             STATE=success
-            DESCRIPTION="Every Etherscan chain has an entry in etherscan-api-keys.json"
+            DESCRIPTION="Every Etherscan chain has a valid entry in etherscan-api-keys.json"
           else
             STATE=failure
-            DESCRIPTION="Etherscan chains without an entry in etherscan-api-keys.json (see the PR description)"
+            DESCRIPTION="check:etherscan-keys failed: see the PR description and the log of the generate workflow"
           fi
           gh api "repos/${GITHUB_REPOSITORY}/statuses/$(git rev-parse HEAD)" \
             -f state="$STATE" \
