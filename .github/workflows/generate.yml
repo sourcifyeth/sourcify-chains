@@ -16,6 +16,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  statuses: write
 
 # Runs read and force-push the chain-sync-state branch. Overlapping runs would
 # overwrite each other's state, so they queue.
@@ -106,7 +107,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add sourcify-chains-default.json tx-cache.json
+          git add sourcify-chains-default.json tx-cache.json etherscan-api-keys.json
           if git diff --staged --quiet; then
             echo "No file changes — skipping PR"
             exit 0
@@ -126,5 +127,19 @@ jobs:
                 --base main \
                 --head "$BRANCH"
           fi
+
+          # A PR that the bot opens does not start the CI workflow, so the
+          # result of the Etherscan API key check is set as a commit status.
+          if npm run --silent check:etherscan-keys; then
+            STATE=success
+            DESCRIPTION="Every Etherscan chain has a valid entry in etherscan-api-keys.json"
+          else
+            STATE=failure
+            DESCRIPTION="check:etherscan-keys failed: see the PR description and the log of the generate workflow"
+          fi
+          gh api "repos/${GITHUB_REPOSITORY}/statuses/$(git rev-parse HEAD)" \
+            -f state="$STATE" \
+            -f context="etherscan-api-keys" \
+            -f description="$DESCRIPTION"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
