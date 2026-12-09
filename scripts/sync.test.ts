@@ -7,6 +7,9 @@ import {
   buildPrDescription,
   overrideRpcUrls,
   trackOverrideRpcs,
+  dropEtherscanKeysWithoutSupport,
+  findEtherscanChainsWithoutKey,
+  type DroppedEtherscanKey,
   type ChainOverrides,
   type Snapshot,
   type ChangeHistory,
@@ -1118,5 +1121,140 @@ describe("buildPrDescription", () => {
   it("no new etherscan chains → no key section", () => {
     const desc = buildPrDescription([], [], [], {}, [], []);
     assert.ok(!desc.includes("🔑"));
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Etherscan API key entries
+// ---------------------------------------------------------------------------
+
+describe("dropEtherscanKeysWithoutSupport", () => {
+  const withEtherscan = (name: string, apiKeyEnvName: string) =>
+    chain({ sourcifyName: name, discoveredBy: ["drpc", "etherscan"], etherscanApi: { supported: true, apiKeyEnvName } });
+  const pendingRemoval = (consecutiveRuns: number): Record<string, PendingChange> => ({
+    "remove-etherscanApi-81457": {
+      type: "remove-etherscanApi",
+      chainId: 81457,
+      consecutiveRuns,
+      firstSeenAt: "2026-01-01T00:00:00Z",
+      lastSeenAt: "2026-01-01T00:00:00Z",
+    },
+  });
+  const apiKeys = {
+    "1": "ETHERSCAN_API_KEY_MAINNET",
+    "81457": "ETHERSCAN_API_KEY_BLAST",
+  };
+  const baseline: Snapshot = {
+    "1": withEtherscan("Ethereum Mainnet", "ETHERSCAN_API_KEY_MAINNET"),
+    "81457": withEtherscan("Blast", "ETHERSCAN_API_KEY_BLAST"),
+  };
+  // Etherscan no longer lists Blast
+  const snapshot: Snapshot = {
+    "1": baseline["1"],
+    "81457": chain({ sourcifyName: "Blast" }),
+  };
+
+  it("removal still pending → the entry stays", () => {
+    const output = buildStabilizedOutput(baseline, snapshot, pendingRemoval(4));
+    const result = dropEtherscanKeysWithoutSupport(baseline, output, apiKeys);
+    assert.deepEqual(result.dropped, []);
+    assert.deepEqual(result.apiKeys, apiKeys);
+  });
+
+  it("removal stabilized → the entry is removed", () => {
+    const output = buildStabilizedOutput(baseline, snapshot, pendingRemoval(5));
+    const result = dropEtherscanKeysWithoutSupport(baseline, output, apiKeys);
+    assert.deepEqual(result.dropped, [
+      { chainId: 81457, name: "Blast", envName: "ETHERSCAN_API_KEY_BLAST", envNameStillUsed: false },
+    ]);
+    assert.deepEqual(result.apiKeys, { "1": "ETHERSCAN_API_KEY_MAINNET" });
+  });
+
+  it("the chain itself is removed → the entry is removed", () => {
+    const result = dropEtherscanKeysWithoutSupport(baseline, { "1": baseline["1"] }, apiKeys);
+    assert.deepEqual(
+      result.dropped.map((d) => d.chainId),
+      [81457],
+    );
+  });
+
+  it("another chain still uses the env var name → envNameStillUsed", () => {
+    const keys = { "8453": "ETHERSCAN_API_KEY_BASE", "84532": "ETHERSCAN_API_KEY_BASE" };
+    const base: Snapshot = {
+      "8453": withEtherscan("Base Mainnet", "ETHERSCAN_API_KEY_BASE"),
+      "84532": withEtherscan("Base Sepolia Testnet", "ETHERSCAN_API_KEY_BASE"),
+    };
+    const output: Snapshot = { "8453": base["8453"], "84532": chain({ sourcifyName: "Base Sepolia Testnet" }) };
+    const result = dropEtherscanKeysWithoutSupport(base, output, keys);
+    assert.deepEqual(result.dropped, [
+      { chainId: 84532, name: "Base Sepolia Testnet", envName: "ETHERSCAN_API_KEY_BASE", envNameStillUsed: true },
+    ]);
+  });
+
+  it("an entry for a chain that never had etherscanApi in the baseline stays", () => {
+    // An entry that a reviewer added before the chain reached the baseline
+    const keys = { "777": "ETHERSCAN_API_KEY" };
+    const result = dropEtherscanKeysWithoutSupport({}, {}, keys);
+    assert.deepEqual(result.dropped, []);
+    assert.deepEqual(result.apiKeys, keys);
+  });
+
+  it("a second run after the removal changes nothing", () => {
+    const output = buildStabilizedOutput(baseline, snapshot, pendingRemoval(5));
+    const first = dropEtherscanKeysWithoutSupport(baseline, output, apiKeys);
+    // After the merge the output is the new baseline
+    const second = dropEtherscanKeysWithoutSupport(output, output, first.apiKeys);
+    assert.deepEqual(second.dropped, []);
+    assert.deepEqual(second.apiKeys, first.apiKeys);
+  });
+});
+
+describe("findEtherscanChainsWithoutKey", () => {
+  const etherscanApi = { supported: true, apiKeyEnvName: "ETHERSCAN_API_KEY" };
+  const output: Snapshot = {
+    "143": chain({ sourcifyName: "Monad Mainnet", discoveredBy: ["etherscan"], etherscanApi }),
+    "999": chain({ sourcifyName: "HyperEVM Mainnet", discoveredBy: ["etherscan"], etherscanApi }),
+    "5": chain({ sourcifyName: "Custom explorer", discoveredBy: ["chain-overrides"], etherscanApi }),
+    "7": chain({ sourcifyName: "No Etherscan" }),
+  };
+
+  it("lists the registry chains that have no entry", () => {
+    assert.deepEqual(findEtherscanChainsWithoutKey(output, { "143": "ETHERSCAN_API_KEY" }), [
+      { chainId: 999, name: "HyperEVM Mainnet" },
+    ]);
+  });
+
+  it("an explicit shared key is an entry", () => {
+    assert.deepEqual(
+      findEtherscanChainsWithoutKey(output, { "143": "ETHERSCAN_API_KEY", "999": "ETHERSCAN_API_KEY" }),
+      [],
+    );
+  });
+});
+
+describe("buildPrDescription — dropped Etherscan keys", () => {
+  const describeDropped = (dropped: DroppedEtherscanKey[]) =>
+    buildPrDescription([], [], [], {}, [], [], new Map(), [], dropped);
+
+  it("lists the removed entries and warns about the order for an unused name", () => {
+    const desc = describeDropped([
+      { chainId: 81457, name: "Blast", envName: "ETHERSCAN_API_KEY_BLAST", envNameStillUsed: false },
+    ]);
+    assert.ok(desc.includes("[81457] Blast — `ETHERSCAN_API_KEY_BLAST`"));
+    assert.ok(desc.includes("No chain uses `ETHERSCAN_API_KEY_BLAST` any more"));
+    assert.ok(desc.includes("first remove the environment variable"));
+  });
+
+  it("no warning when the name is still used or is the shared key", () => {
+    const desc = describeDropped([
+      { chainId: 84532, name: "Base Sepolia Testnet", envName: "ETHERSCAN_API_KEY_BASE", envNameStillUsed: true },
+      { chainId: 143, name: "Monad Mainnet", envName: "ETHERSCAN_API_KEY", envNameStillUsed: false },
+    ]);
+    assert.ok(desc.includes("[84532] Base Sepolia Testnet"));
+    assert.ok(!desc.includes("No chain uses"));
+  });
+
+  it("nothing dropped → no section", () => {
+    assert.ok(!describeDropped([]).includes("entries removed"));
   });
 });

@@ -107,7 +107,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add sourcify-chains-default.json tx-cache.json
+          git add sourcify-chains-default.json tx-cache.json etherscan-api-keys.json
           if git diff --staged --quiet; then
             echo "No file changes — skipping PR"
             exit 0
@@ -132,10 +132,10 @@ jobs:
           # result of the Etherscan API key check is set as a commit status.
           if npm run --silent check:etherscan-keys; then
             STATE=success
-            DESCRIPTION="Every Etherscan chain has a dedicated API key entry"
+            DESCRIPTION="Every Etherscan chain has an entry in etherscan-api-keys.json"
           else
             STATE=failure
-            DESCRIPTION="Add the new Etherscan chains to etherscan-api-keys.json (see the PR description)"
+            DESCRIPTION="Etherscan chains without an entry in etherscan-api-keys.json (see the PR description)"
           fi
           gh api "repos/${GITHUB_REPOSITORY}/statuses/$(git rev-parse HEAD)" \
             -f state="$STATE" \

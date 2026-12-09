@@ -149,13 +149,14 @@ The cache is updated automatically after each generation run and committed along
 
 ### `etherscan-api-keys.json`
 
-Maps chain IDs to the environment variable name holding their Etherscan API key. Every chain of the Etherscan registry must have an entry: the generator falls back to the shared `ETHERSCAN_API_KEY` for a chain that is not listed, and the `etherscan-api-keys` check fails for it (see [Dedicated Etherscan API key](#dedicated-etherscan-api-key)).
+Maps the chain ID of every chain of the Etherscan registry to the environment variable name that holds its Etherscan API key. The value is a dedicated `ETHERSCAN_API_KEY_<NAME>` for a chain with high traffic, or the shared `ETHERSCAN_API_KEY` for the others. The generator also uses the shared key for a chain that is not listed, but the `etherscan-api-keys` check fails for it (see [Etherscan API key of a chain](#etherscan-api-key-of-a-chain)).
 
 ```json
 {
   "1": "ETHERSCAN_API_KEY_MAINNET",
   "56": "ETHERSCAN_API_KEY_BSC",
-  "137": "ETHERSCAN_API_KEY_POLYGON"
+  "137": "ETHERSCAN_API_KEY_POLYGON",
+  "143": "ETHERSCAN_API_KEY"
 }
 ```
 
@@ -232,21 +233,24 @@ When opening the PR, name the branch `add-chain-<chainId>` (e.g. `add-chain-4242
 
 Add the chain ID and name to `deprecated-chains.json`. If the chain is also in `additional-chains.json`, remove it from there too.
 
-### Dedicated Etherscan API key
+### Etherscan API key of a chain
 
-Every chain of the Etherscan registry needs an entry in `etherscan-api-keys.json` that maps the chain ID to the env var name:
+Every chain of the Etherscan registry needs an entry in `etherscan-api-keys.json`. The entry records a decision:
 
 ```json
 {
   "12345": "ETHERSCAN_API_KEY_MYCHAIN",
-  "12346": "ETHERSCAN_API_KEY_MYCHAIN"
+  "12346": "ETHERSCAN_API_KEY_MYCHAIN",
+  "67890": "ETHERSCAN_API_KEY"
 }
 ```
 
-- The name is `ETHERSCAN_API_KEY_<NAME>`, in upper case. A testnet uses the name of its mainnet.
-- For a new name, create the API key and add it as a secret to the Sourcify servers on GCP. Until the secret exists, the server uses the shared `ETHERSCAN_API_KEY` for the chain.
+- **Shared key** (`ETHERSCAN_API_KEY`): the default, for a chain with low traffic. All these chains share one rate limit.
+- **Dedicated key** (`ETHERSCAN_API_KEY_<NAME>`, upper case): for a chain with high traffic. As a guide, a chain with more than 10,000 newly verified contracts in 30 days on [stats.sourcify.dev](https://stats.sourcify.dev/) is a candidate. A testnet uses the name of its mainnet. For a new name, create the API key and add it as a secret to the Sourcify servers. Until the secret exists, the server uses the shared key for the chain.
 
-`npm run check:etherscan-keys` compares `sourcify-chains-default.json` with `etherscan-api-keys.json` and fails when an Etherscan chain has no entry. It runs in CI on every PR. The bot's regeneration PR does not start CI, so the generate workflow sets the result as the commit status `etherscan-api-keys` on that PR. When it fails there, add the entry on `main` in a separate PR: the push starts the generate workflow, which updates the regeneration PR.
+`npm run check:etherscan-keys` compares `sourcify-chains-default.json` with `etherscan-api-keys.json`. It fails when a chain of the Etherscan registry has no entry, or when a value is not `ETHERSCAN_API_KEY` or `ETHERSCAN_API_KEY_<NAME>`. It runs in CI on every PR. The bot's regeneration PR does not start CI, so the generate workflow sets the result as the commit status `etherscan-api-keys` on that PR. When it fails there, add the entry on `main` in a separate PR: the push starts the generate workflow, which updates the regeneration PR.
+
+When Etherscan drops a chain, the removal of `etherscanApi` goes through the stability filter like every other removal. In the run that includes the removal, the sync step also removes the chain's entry from `etherscan-api-keys.json`, and the regeneration PR lists it. If no chain uses a dedicated name any more, its secret can be deleted. Keep this order: first remove the environment variable from every service that refers to it, then delete the secret. A service that refers to a deleted secret cannot start new instances.
 
 ## Stability filtering (sync step)
 
@@ -288,7 +292,7 @@ The generation workflow (`.github/workflows/generate.yml`) runs:
 - **Twice daily** at 02:00 and 14:00 UTC (to pick up new chains from provider APIs and accumulate stability-filter counts)
 - **Manually** via `workflow_dispatch`
 
-If `sourcify-chains-default.json` or `tx-cache.json` changes after stability filtering, the bot opens a PR from a fixed branch `chore/regenerate-chains` targeting `main`. If a PR for that branch is already open, it force-pushes the update to it instead of opening a new one. The PR body is generated from `pr-description.txt` and lists immediately included changes, newly stabilised removals, and still-pending changes. The PR must be reviewed and merged manually.
+If `sourcify-chains-default.json`, `tx-cache.json` or `etherscan-api-keys.json` changes after stability filtering, the bot opens a PR from a fixed branch `chore/regenerate-chains` targeting `main`. If a PR for that branch is already open, it force-pushes the update to it instead of opening a new one. The PR body is generated from `pr-description.txt` and lists immediately included changes, newly stabilised removals, and still-pending changes. The PR must be reviewed and merged manually.
 
 Required secrets:
 

@@ -615,6 +615,62 @@ export interface NewEtherscanChain {
   name: string;
 }
 
+/** An entry that was removed from etherscan-api-keys.json. */
+export interface DroppedEtherscanKey {
+  chainId: number;
+  name: string;
+  envName: string;
+  /** True when another entry still has this env var name. */
+  envNameStillUsed: boolean;
+}
+
+export const SHARED_ETHERSCAN_KEY = "ETHERSCAN_API_KEY";
+
+/**
+ * Removes the entries of etherscan-api-keys.json for chains that lost their
+ * Etherscan support in this run: the baseline has `etherscanApi` and the
+ * stabilized output does not (the chain entry can also be gone). A removal
+ * that is still pending keeps `etherscanApi` in the output, so its entry stays.
+ * An entry for a chain that never had `etherscanApi` in the baseline also
+ * stays: it can be an entry that was added before the chain.
+ */
+export function dropEtherscanKeysWithoutSupport(
+  baseline: Snapshot,
+  output: Snapshot,
+  apiKeys: Record<string, string>,
+): { apiKeys: Record<string, string>; dropped: DroppedEtherscanKey[] } {
+  const kept: Record<string, string> = {};
+  const removed: Array<[string, string]> = [];
+  for (const [chainId, envName] of Object.entries(apiKeys)) {
+    if (baseline[chainId]?.etherscanApi && !output[chainId]?.etherscanApi) {
+      removed.push([chainId, envName]);
+    } else {
+      kept[chainId] = envName;
+    }
+  }
+  const usedNames = new Set(Object.values(kept));
+  const dropped = removed.map(([chainId, envName]) => ({
+    chainId: Number(chainId),
+    name: baseline[chainId].sourcifyName,
+    envName,
+    envNameStillUsed: usedNames.has(envName),
+  }));
+  return { apiKeys: kept, dropped };
+}
+
+/**
+ * Chains of the Etherscan registry in the output that have no entry in
+ * etherscan-api-keys.json. Same rule as scripts/check-etherscan-api-keys.ts.
+ */
+export function findEtherscanChainsWithoutKey(
+  output: Snapshot,
+  apiKeys: Record<string, string>,
+): NewEtherscanChain[] {
+  return Object.entries(output)
+    .filter(([chainId, chain]) => chain.etherscanApi && chain.discoveredBy?.includes("etherscan") && !(chainId in apiKeys))
+    .map(([chainId, chain]) => ({ chainId: Number(chainId), name: chain.sourcifyName }));
+}
+
 export function buildPrDescription(
   addDescriptions: string[],
   stabilized: string[],
@@ -624,6 +680,7 @@ export function buildPrDescription(
   newEtherscanChains: NewEtherscanChain[] = [],
   chainNames: Map<number, string> = new Map(),
   chainIdMismatches: ChainIdMismatch[] = [],
+  droppedEtherscanKeys: DroppedEtherscanKey[] = [],
 ): string {
   const lines: string[] = ["## Changes", ""];
 
@@ -681,14 +738,38 @@ export function buildPrDescription(
   }
 
   if (newEtherscanChains.length > 0) {
-    lines.push("### 🔑 New Etherscan chains require a dedicated API key");
+    lines.push("### 🔑 Etherscan chains without an entry in `etherscan-api-keys.json`");
     lines.push(
-      "These chains were added with the generic `ETHERSCAN_API_KEY` fallback, so the `etherscan-api-keys` check of this PR fails." +
-        " Add a dedicated entry to `etherscan-api-keys.json` on `main` in a separate PR (the next generation run then updates this PR)," +
-        " and add the corresponding secret to the GCP service.",
+      "These chains use the shared `ETHERSCAN_API_KEY` because nobody decided on their key, so the `etherscan-api-keys` check of this PR fails." +
+        " Add an entry for each chain to `etherscan-api-keys.json` on `main` in a separate PR (the next generation run then updates this PR):" +
+        " `ETHERSCAN_API_KEY` for a chain with low traffic, or a dedicated `ETHERSCAN_API_KEY_<NAME>` for a chain with high traffic." +
+        " A new dedicated name also needs its secret on the Sourcify servers.",
     );
     for (const { chainId, name } of newEtherscanChains) {
       lines.push(`- [${chainId}] ${name}`);
+    }
+    lines.push("");
+  }
+
+  if (droppedEtherscanKeys.length > 0) {
+    lines.push("### 🗑️ Etherscan dropped these chains — entries removed from `etherscan-api-keys.json`");
+    for (const { chainId, name, envName } of droppedEtherscanKeys) {
+      lines.push(`- [${chainId}] ${name} — \`${envName}\``);
+    }
+    const unusedNames = [
+      ...new Set(
+        droppedEtherscanKeys
+          .filter((k) => !k.envNameStillUsed && k.envName !== SHARED_ETHERSCAN_KEY)
+          .map((k) => k.envName),
+      ),
+    ];
+    if (unusedNames.length > 0) {
+      lines.push("");
+      lines.push(
+        `No chain uses ${unusedNames.map((n) => `\`${n}\``).join(", ")} any more.` +
+          " ⚠️ If you delete such a secret, keep this order: first remove the environment variable from every service that refers to it, then delete the secret." +
+          " A service that refers to a deleted secret cannot start new instances.",
+      );
     }
     lines.push("");
   }
@@ -819,13 +900,20 @@ async function main() {
     ? (JSON.parse(fs.readFileSync(mismatchPath, "utf8")) as ChainIdMismatch[])
     : [];
 
-  // Detect chains that newly got Etherscan support with the generic ETHERSCAN_API_KEY fallback
-  const newEtherscanChains: NewEtherscanChain[] = [];
-  for (const [chainId, chain] of Object.entries(stabilizedOutput)) {
-    if (!baseline[chainId]?.etherscanApi && chain.etherscanApi?.apiKeyEnvName === "ETHERSCAN_API_KEY") {
-      newEtherscanChains.push({ chainId: Number(chainId), name: chain.sourcifyName });
-    }
+  // Etherscan API keys: drop the entries of chains that lost their Etherscan
+  // support, and list the Etherscan chains that have no entry yet
+  const apiKeysPath = path.join(REPO_ROOT, "etherscan-api-keys.json");
+  const apiKeysBefore: Record<string, string> = JSON.parse(fs.readFileSync(apiKeysPath, "utf8"));
+  const { apiKeys, dropped: droppedEtherscanKeys } = dropEtherscanKeysWithoutSupport(
+    baseline,
+    stabilizedOutput,
+    apiKeysBefore,
+  );
+  if (droppedEtherscanKeys.length > 0) {
+    fs.writeFileSync(apiKeysPath, JSON.stringify(apiKeys, null, 2) + "\n");
+    console.log(`Updated etherscan-api-keys.json (-${droppedEtherscanKeys.length} entry/entries)`);
   }
+  const newEtherscanChains = findEtherscanChainsWithoutKey(stabilizedOutput, apiKeys);
 
   const chainNames = new Map<number, string>();
   for (const [id, chain] of Object.entries(baseline)) chainNames.set(Number(id), chain.sourcifyName);
@@ -833,7 +921,7 @@ async function main() {
     if (!chainNames.has(Number(id))) chainNames.set(Number(id), chain.sourcifyName);
   }
 
-  const prDesc = buildPrDescription(addDescriptions, stabilized, pendingSummary, updatedHistory.pendingChanges, reappearedDeprecated, newEtherscanChains, chainNames, chainIdMismatches);
+  const prDesc = buildPrDescription(addDescriptions, stabilized, pendingSummary, updatedHistory.pendingChanges, reappearedDeprecated, newEtherscanChains, chainNames, chainIdMismatches, droppedEtherscanKeys);
   fs.writeFileSync(outputDescPath, prDesc);
   console.log(`Wrote pr-description.txt`);
 

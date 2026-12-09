@@ -1,9 +1,10 @@
 /**
- * Checks that every chain of the Etherscan registry has a dedicated API key
- * entry in etherscan-api-keys.json.
+ * Checks that every chain of the Etherscan registry has an entry in
+ * etherscan-api-keys.json.
  *
- * A chain without an entry uses the shared ETHERSCAN_API_KEY, and all such
- * chains share one rate limit.
+ * The entry is a decision: a dedicated ETHERSCAN_API_KEY_<NAME> for a chain
+ * with high traffic, or the shared ETHERSCAN_API_KEY for the others. A chain
+ * without an entry means that nobody made the decision.
  *
  * Run: npm run check:etherscan-keys
  */
@@ -17,11 +18,12 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 
 export const SHARED_KEY_NAME = "ETHERSCAN_API_KEY";
 // ETHERSCAN_API_KEY_<NAME>: upper case letters, digits, single underscores
-const KEY_NAME_PATTERN = /^ETHERSCAN_API_KEY_[A-Z0-9]+(_[A-Z0-9]+)*$/;
+const DEDICATED_KEY_PATTERN = /^ETHERSCAN_API_KEY_[A-Z0-9]+(_[A-Z0-9]+)*$/;
 
 interface ChainEntry {
   sourcifyName: string;
   discoveredBy?: string[];
+  etherscanApi?: unknown;
 }
 
 export interface ChainWithoutKey {
@@ -34,42 +36,49 @@ export interface InvalidKeyName {
   envName: string;
 }
 
-/** Chains of the Etherscan registry that have no entry in etherscan-api-keys.json. */
+/**
+ * Chains that use the Etherscan registry and have no entry in
+ * etherscan-api-keys.json. A custom Etherscan-compatible explorer from
+ * chain-overrides.json is not in the registry and needs no entry.
+ */
 export function findChainsWithoutKey(
   chains: Record<string, ChainEntry>,
   apiKeys: Record<string, string>,
 ): ChainWithoutKey[] {
   return Object.entries(chains)
-    .filter(([chainId, chain]) => chain.discoveredBy?.includes("etherscan") && !(chainId in apiKeys))
+    .filter(
+      ([chainId, chain]) =>
+        chain.etherscanApi !== undefined && chain.discoveredBy?.includes("etherscan") && !(chainId in apiKeys),
+    )
     .map(([chainId, chain]) => ({ chainId: Number(chainId), name: chain.sourcifyName }))
     .sort((a, b) => a.chainId - b.chainId);
 }
 
-/** Entries whose env var name does not follow ETHERSCAN_API_KEY_<NAME>. */
+/** Entries whose value is not the shared key and not ETHERSCAN_API_KEY_<NAME>. */
 export function findInvalidKeyNames(apiKeys: Record<string, string>): InvalidKeyName[] {
   return Object.entries(apiKeys)
-    .filter(([, envName]) => !KEY_NAME_PATTERN.test(envName))
+    .filter(([, envName]) => envName !== SHARED_KEY_NAME && !DEDICATED_KEY_PATTERN.test(envName))
     .map(([chainId, envName]) => ({ chainId, envName }));
 }
 
 export function buildReport(withoutKey: ChainWithoutKey[], invalidNames: InvalidKeyName[]): string {
   const lines: string[] = [];
   if (withoutKey.length > 0) {
-    lines.push(
-      `${withoutKey.length} Etherscan chain(s) have no entry in etherscan-api-keys.json and use the shared ${SHARED_KEY_NAME}:`,
-    );
+    lines.push(`${withoutKey.length} Etherscan chain(s) have no entry in etherscan-api-keys.json:`);
     for (const { chainId, name } of withoutKey) lines.push(`  - [${chainId}] ${name}`);
     lines.push("");
-    lines.push("To fix:");
-    lines.push('  1. Add "<chainId>": "ETHERSCAN_API_KEY_<NAME>" to etherscan-api-keys.json on main.');
-    lines.push("     A testnet uses the name of its mainnet (see the existing entries).");
-    lines.push("  2. For a new name, create the API key and add it as a secret to the Sourcify servers on GCP.");
-    lines.push("     Until the secret exists, the server uses the shared key for the chain.");
-    lines.push("  3. The generate workflow then writes the name to sourcify-chains-default.json.");
+    lines.push("To fix, add one entry for each chain to etherscan-api-keys.json on main:");
+    lines.push(`  - "<chainId>": "${SHARED_KEY_NAME}" for a chain with low traffic (the shared key), or`);
+    lines.push('  - "<chainId>": "ETHERSCAN_API_KEY_<NAME>" for a chain with high traffic (a dedicated key).');
+    lines.push("    A testnet uses the name of its mainnet. For a new name, create the API key and add it");
+    lines.push("    as a secret to the Sourcify servers. Until the secret exists, the server uses the shared key.");
+    lines.push("See the README section \"Etherscan API key of a chain\".");
   }
   if (invalidNames.length > 0) {
     if (lines.length > 0) lines.push("");
-    lines.push("Entries in etherscan-api-keys.json that do not follow ETHERSCAN_API_KEY_<NAME>:");
+    lines.push(
+      `Entries in etherscan-api-keys.json that are not ${SHARED_KEY_NAME} and do not follow ETHERSCAN_API_KEY_<NAME>:`,
+    );
     for (const { chainId, envName } of invalidNames) lines.push(`  - "${chainId}": "${envName}"`);
   }
   return lines.join("\n");
@@ -88,7 +97,7 @@ function main(): void {
   const invalidNames = findInvalidKeyNames(apiKeys);
 
   if (withoutKey.length === 0 && invalidNames.length === 0) {
-    console.log("Every Etherscan chain has a dedicated API key entry.");
+    console.log("Every Etherscan chain has an entry in etherscan-api-keys.json.");
     return;
   }
   console.error(buildReport(withoutKey, invalidNames));
