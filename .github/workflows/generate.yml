@@ -16,6 +16,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  statuses: write
 
 # Runs read and force-push the chain-sync-state branch. Overlapping runs would
 # overwrite each other's state, so they queue.
@@ -126,5 +127,19 @@ jobs:
                 --base main \
                 --head "$BRANCH"
           fi
+
+          # A PR that the bot opens does not start the CI workflow, so the
+          # result of the Etherscan API key check is set as a commit status.
+          if npm run --silent check:etherscan-keys; then
+            STATE=success
+            DESCRIPTION="Every Etherscan chain has a dedicated API key entry"
+          else
+            STATE=failure
+            DESCRIPTION="Add the new Etherscan chains to etherscan-api-keys.json (see the PR description)"
+          fi
+          gh api "repos/${GITHUB_REPOSITORY}/statuses/$(git rev-parse HEAD)" \
+            -f state="$STATE" \
+            -f context="etherscan-api-keys" \
+            -f description="$DESCRIPTION"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

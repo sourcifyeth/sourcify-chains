@@ -149,7 +149,7 @@ The cache is updated automatically after each generation run and committed along
 
 ### `etherscan-api-keys.json`
 
-Maps chain IDs to the environment variable name holding their Etherscan API key. Chains not listed here fall back to `ETHERSCAN_API_KEY`:
+Maps chain IDs to the environment variable name holding their Etherscan API key. Every chain of the Etherscan registry must have an entry: the generator falls back to the shared `ETHERSCAN_API_KEY` for a chain that is not listed, and the `etherscan-api-keys` check fails for it (see [Dedicated Etherscan API key](#dedicated-etherscan-api-key)).
 
 ```json
 {
@@ -232,15 +232,21 @@ When opening the PR, name the branch `add-chain-<chainId>` (e.g. `add-chain-4242
 
 Add the chain ID and name to `deprecated-chains.json`. If the chain is also in `additional-chains.json`, remove it from there too.
 
-### Custom Etherscan API key env var
+### Dedicated Etherscan API key
 
-Add an entry to `etherscan-api-keys.json` mapping the chain ID to the env var name:
+Every chain of the Etherscan registry needs an entry in `etherscan-api-keys.json` that maps the chain ID to the env var name:
 
 ```json
 {
-  "12345": "ETHERSCAN_API_KEY_MYCHAIN"
+  "12345": "ETHERSCAN_API_KEY_MYCHAIN",
+  "12346": "ETHERSCAN_API_KEY_MYCHAIN"
 }
 ```
+
+- The name is `ETHERSCAN_API_KEY_<NAME>`, in upper case. A testnet uses the name of its mainnet.
+- For a new name, create the API key and add it as a secret to the Sourcify servers on GCP. Until the secret exists, the server uses the shared `ETHERSCAN_API_KEY` for the chain.
+
+`npm run check:etherscan-keys` compares `sourcify-chains-default.json` with `etherscan-api-keys.json` and fails when an Etherscan chain has no entry. It runs in CI on every PR. The bot's regeneration PR does not start CI, so the generate workflow sets the result as the commit status `etherscan-api-keys` on that PR. When it fails there, add the entry on `main` in a separate PR: the push starts the generate workflow, which updates the regeneration PR.
 
 ## Stability filtering (sync step)
 

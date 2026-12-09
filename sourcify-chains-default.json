@@ -292,7 +292,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_XDC"
     },
     "rpc": [
       {
@@ -315,7 +315,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_XDC"
     },
     "rpc": [
       {
@@ -701,7 +701,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_UNICHAIN"
     },
     "rpc": [
       {
@@ -786,7 +786,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_MONAD"
     },
     "rpc": [
       {
@@ -920,7 +920,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_BITTORRENT"
     },
     "rpc": [
       "https://rpc.bt.io",
@@ -1658,7 +1658,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_STABLE"
     },
     "rpc": [
       {
@@ -1695,7 +1695,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_HYPEREVM"
     },
     "rpc": [
       {
@@ -1733,7 +1733,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_BITTORRENT"
     },
     "rpc": [
       "https://pre-rpc.bt.io"
@@ -1972,7 +1972,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_UNICHAIN"
     },
     "rpc": [
       {
@@ -2521,7 +2521,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_STABLE"
     },
     "rpc": [
       "https://rpc.testnet.stable.xyz"
@@ -2687,7 +2687,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_FRAXTAL"
     },
     "rpc": [
       {
@@ -2726,7 +2726,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_ABSTRACT"
     },
     "rpc": [
       {
@@ -3006,7 +3006,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_MEGAETH"
     },
     "rpc": [
       {
@@ -3041,7 +3041,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_MEMECORE"
     },
     "rpc": [
       "https://rpc.memecore.net"
@@ -3084,7 +3084,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_ROBINHOOD"
     },
     "rpc": [
       {
@@ -3140,7 +3140,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_WORLDCHAIN"
     },
     "rpc": [
       {
@@ -3264,7 +3264,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_ARC"
     },
     "rpc": [
       {
@@ -3409,7 +3409,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_MEGAETH"
     },
     "rpc": [
       "https://carrot.megaeth.com/rpc"
@@ -3697,7 +3697,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_PLASMA"
     },
     "rpc": [
       {
@@ -3728,7 +3728,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_PLASMA"
     },
     "rpc": [
       {
@@ -3773,7 +3773,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_MONAD"
     },
     "rpc": [
       {
@@ -3997,7 +3997,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_SONIC"
     },
     "rpc": [
       {
@@ -4739,7 +4739,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_MEMECORE"
     },
     "rpc": [
       "https://rpc.insectarium.memecore.net"
@@ -5237,7 +5237,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_BERACHAIN"
     },
     "rpc": [
       {
@@ -5268,7 +5268,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_BERACHAIN"
     },
     "rpc": [
       {
@@ -5706,7 +5706,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_TAIKO"
     },
     "rpc": [
       {
@@ -6270,7 +6270,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_KATANA"
     },
     "rpc": [
       "https://rpc-bokuto.katanarpc.com"
@@ -6317,7 +6317,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_KATANA"
     },
     "rpc": [
       {
@@ -6647,7 +6647,7 @@
     },
     "etherscanApi": {
       "supported": true,
-      "apiKeyEnvName": "ETHERSCAN_API_KEY"
+      "apiKeyEnvName": "ETHERSCAN_API_KEY_CELO"
     },
     "rpc": [
       {

@@ -683,8 +683,9 @@ export function buildPrDescription(
   if (newEtherscanChains.length > 0) {
     lines.push("### 🔑 New Etherscan chains require a dedicated API key");
     lines.push(
-      "These chains were added with the generic `ETHERSCAN_API_KEY` fallback." +
-        " Add a dedicated entry to `etherscan-api-keys.json`, the corresponding secret to GitHub Actions, and the GCP service.",
+      "These chains were added with the generic `ETHERSCAN_API_KEY` fallback, so the `etherscan-api-keys` check of this PR fails." +
+        " Add a dedicated entry to `etherscan-api-keys.json` on `main` in a separate PR (the next generation run then updates this PR)," +
+        " and add the corresponding secret to the GCP service.",
     );
     for (const { chainId, name } of newEtherscanChains) {
       lines.push(`- [${chainId}] ${name}`);
@@ -818,10 +819,10 @@ async function main() {
     ? (JSON.parse(fs.readFileSync(mismatchPath, "utf8")) as ChainIdMismatch[])
     : [];
 
-  // Detect new chains that landed with the generic ETHERSCAN_API_KEY fallback
+  // Detect chains that newly got Etherscan support with the generic ETHERSCAN_API_KEY fallback
   const newEtherscanChains: NewEtherscanChain[] = [];
   for (const [chainId, chain] of Object.entries(stabilizedOutput)) {
-    if (!(chainId in baseline) && chain.etherscanApi?.apiKeyEnvName === "ETHERSCAN_API_KEY") {
+    if (!baseline[chainId]?.etherscanApi && chain.etherscanApi?.apiKeyEnvName === "ETHERSCAN_API_KEY") {
       newEtherscanChains.push({ chainId: Number(chainId), name: chain.sourcifyName });
     }
   }
