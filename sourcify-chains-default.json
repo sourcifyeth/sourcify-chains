@@ -371,8 +371,8 @@
     ],
     "rpc": [
       "https://rpc.syscoin.org",
-      "https://57.rpc.thirdweb.com",
-      "https://syscoin-evm.publicnode.com"
+      "https://syscoin-evm.publicnode.com",
+      "https://57.rpc.thirdweb.com"
     ]
   },
   "61": {
@@ -598,8 +598,7 @@
       "additional-chains"
     ],
     "rpc": [
-      "https://evmexplorer.velas.com/rpc",
-      "https://explorer.velas.com/rpc"
+      "https://evmexplorer.velas.com/rpc"
     ]
   },
   "108": {
@@ -937,7 +936,8 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/opbnb/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "trace_transaction"
       }
     ]
   },
@@ -4363,15 +4363,8 @@
     "sourcifyName": "Mode",
     "supported": true,
     "discoveredBy": [
-      "blockscout",
       "drpc"
     ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://explorer.mode.network/",
-        "proApi": true
-      }
-    },
     "rpc": [
       {
         "type": "APIKeyRPC",
@@ -4970,7 +4963,7 @@
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/linea-sepolia/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "traceSupport": "trace_transaction"
       }
     ]
   },
@@ -6226,8 +6219,7 @@
       }
     },
     "rpc": [
-      "https://rpc-gensyn-mainnet.t.conduit.xyz",
-      "https://gensyn-mainnet.g.alchemy.com/public"
+      "https://rpc-gensyn-mainnet.t.conduit.xyz"
     ]
   },
   "688689": {
