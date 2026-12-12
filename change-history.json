@@ -1,0 +1,386 @@
+{
+  "lastRunAt": "2026-12-12T16:30:35.474Z",
+  "pendingChanges": {
+    "remove-fetchUsing-34443-blockscoutApi": {
+      "type": "remove-fetchUsing",
+      "chainId": 34443,
+      "key": "blockscoutApi",
+      "consecutiveRuns": 6,
+      "firstSeenAt": "2026-12-08T03:22:20.521Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-discoveredBy-34443-blockscout": {
+      "type": "remove-discoveredBy",
+      "chainId": 34443,
+      "key": "blockscout",
+      "consecutiveRuns": 6,
+      "firstSeenAt": "2026-12-08T03:22:20.521Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "change-traceSupport-59141-https://lb.drpc.live/linea-sepolia/{API_KEY}": {
+      "type": "change-traceSupport",
+      "chainId": 59141,
+      "provider": "https://lb.drpc.live/linea-sepolia/{API_KEY}",
+      "from": "debug_traceTransaction",
+      "to": "trace_transaction",
+      "consecutiveRuns": 6,
+      "firstSeenAt": "2026-12-08T03:22:20.521Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-rpc-106-https://explorer.velas.com/rpc": {
+      "type": "remove-rpc",
+      "chainId": 106,
+      "provider": "https://explorer.velas.com/rpc",
+      "consecutiveRuns": 5,
+      "firstSeenAt": "2026-12-08T07:03:29.091Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-rpc-685689-https://gensyn-mainnet.g.alchemy.com/public": {
+      "type": "remove-rpc",
+      "chainId": 685689,
+      "provider": "https://gensyn-mainnet.g.alchemy.com/public",
+      "consecutiveRuns": 5,
+      "firstSeenAt": "2026-12-08T07:03:29.091Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-fetchUsing-10-routescanApi": {
+      "type": "remove-fetchUsing",
+      "chainId": 10,
+      "key": "routescanApi",
+      "consecutiveRuns": 4,
+      "firstSeenAt": "2026-12-09T15:40:19.778Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "change-traceSupport-14-https://lb.drpc.live/flare/{API_KEY}": {
+      "type": "change-traceSupport",
+      "chainId": 14,
+      "provider": "https://lb.drpc.live/flare/{API_KEY}",
+      "from": "debug_traceTransaction",
+      "to": null,
+      "consecutiveRuns": 4,
+      "firstSeenAt": "2026-12-09T15:40:19.778Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-fetchUsing-56-routescanApi": {
+      "type": "remove-fetchUsing",
+      "chainId": 56,
+      "key": "routescanApi",
+      "consecutiveRuns": 4,
+      "firstSeenAt": "2026-12-09T15:40:19.778Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-fetchUsing-137-routescanApi": {
+      "type": "remove-fetchUsing",
+      "chainId": 137,
+      "key": "routescanApi",
+      "consecutiveRuns": 4,
+      "firstSeenAt": "2026-12-09T15:40:19.778Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "change-traceSupport-3338-https://lb.drpc.live/peaq/{API_KEY}": {
+      "type": "change-traceSupport",
+      "chainId": 3338,
+      "provider": "https://lb.drpc.live/peaq/{API_KEY}",
+      "from": "debug_traceTransaction",
+      "to": null,
+      "consecutiveRuns": 4,
+      "firstSeenAt": "2026-12-09T15:40:19.778Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-fetchUsing-4663-routescanApi": {
+      "type": "remove-fetchUsing",
+      "chainId": 4663,
+      "key": "routescanApi",
+      "consecutiveRuns": 4,
+      "firstSeenAt": "2026-12-09T15:40:19.778Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-fetchUsing-5042-routescanApi": {
+      "type": "remove-fetchUsing",
+      "chainId": 5042,
+      "key": "routescanApi",
+      "consecutiveRuns": 4,
+      "firstSeenAt": "2026-12-09T15:40:19.778Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-rpc-7741-https://rpc.rwa-chain.io": {
+      "type": "remove-rpc",
+      "chainId": 7741,
+      "provider": "https://rpc.rwa-chain.io",
+      "consecutiveRuns": 4,
+      "firstSeenAt": "2026-12-09T15:40:19.778Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-fetchUsing-7741-blockscoutApi": {
+      "type": "remove-fetchUsing",
+      "chainId": 7741,
+      "key": "blockscoutApi",
+      "consecutiveRuns": 4,
+      "firstSeenAt": "2026-12-09T15:40:19.778Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-fetchUsing-8453-routescanApi": {
+      "type": "remove-fetchUsing",
+      "chainId": 8453,
+      "key": "routescanApi",
+      "consecutiveRuns": 4,
+      "firstSeenAt": "2026-12-09T15:40:19.778Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-fetchUsing-42161-routescanApi": {
+      "type": "remove-fetchUsing",
+      "chainId": 42161,
+      "key": "routescanApi",
+      "consecutiveRuns": 4,
+      "firstSeenAt": "2026-12-09T15:40:19.778Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-fetchUsing-534352-routescanApi": {
+      "type": "remove-fetchUsing",
+      "chainId": 534352,
+      "key": "routescanApi",
+      "consecutiveRuns": 4,
+      "firstSeenAt": "2026-12-09T15:40:19.778Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-rpc-6281971-https://lb.drpc.live/dogeos-testnet/{API_KEY}": {
+      "type": "remove-rpc",
+      "chainId": 6281971,
+      "provider": "https://lb.drpc.live/dogeos-testnet/{API_KEY}",
+      "consecutiveRuns": 4,
+      "firstSeenAt": "2026-12-09T15:40:19.778Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "change-fetchUsing-7001-blockscoutApi": {
+      "type": "change-fetchUsing",
+      "chainId": 7001,
+      "key": "blockscoutApi",
+      "consecutiveRuns": 3,
+      "firstSeenAt": "2026-12-10T16:22:05.082Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-discoveredBy-7001-blockscout": {
+      "type": "remove-discoveredBy",
+      "chainId": 7001,
+      "key": "blockscout",
+      "consecutiveRuns": 3,
+      "firstSeenAt": "2026-12-10T16:22:05.082Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "change-traceSupport-56-https://lb.drpc.live/bsc/{API_KEY}": {
+      "type": "change-traceSupport",
+      "chainId": 56,
+      "provider": "https://lb.drpc.live/bsc/{API_KEY}",
+      "from": "trace_transaction",
+      "to": "debug_traceTransaction",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-12T16:30:35.474Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-rpc-57-https://57.rpc.thirdweb.com": {
+      "type": "remove-rpc",
+      "chainId": 57,
+      "provider": "https://57.rpc.thirdweb.com",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-12T16:30:35.474Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-rpc-63-https://geth-mordor.etc-network.info": {
+      "type": "remove-rpc",
+      "chainId": 63,
+      "provider": "https://geth-mordor.etc-network.info",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-12T16:30:35.474Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-rpc-106-https://evmexplorer.velas.com/rpc": {
+      "type": "remove-rpc",
+      "chainId": 106,
+      "provider": "https://evmexplorer.velas.com/rpc",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-12T16:30:35.474Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-rpc-300-https://lb.drpc.live/zksync-sepolia/{API_KEY}": {
+      "type": "remove-rpc",
+      "chainId": 300,
+      "provider": "https://lb.drpc.live/zksync-sepolia/{API_KEY}",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-12T16:30:35.474Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-rpc-300-https://{SUBDOMAIN}.zksync-sepolia.quiknode.pro/{API_KEY}/": {
+      "type": "remove-rpc",
+      "chainId": 300,
+      "provider": "https://{SUBDOMAIN}.zksync-sepolia.quiknode.pro/{API_KEY}/",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-12T16:30:35.474Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-fetchUsing-300-blockscoutApi": {
+      "type": "remove-fetchUsing",
+      "chainId": 300,
+      "key": "blockscoutApi",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-12T16:30:35.474Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-discoveredBy-300-drpc": {
+      "type": "remove-discoveredBy",
+      "chainId": 300,
+      "key": "drpc",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-12T16:30:35.474Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-discoveredBy-300-quicknode": {
+      "type": "remove-discoveredBy",
+      "chainId": 300,
+      "key": "quicknode",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-12T16:30:35.474Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "remove-rpc-10904-https://{SUBDOMAIN}.ault-testnet.quiknode.pro/{API_KEY}/": {
+      "type": "remove-rpc",
+      "chainId": 10904,
+      "provider": "https://{SUBDOMAIN}.ault-testnet.quiknode.pro/{API_KEY}/",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-12T16:30:35.474Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "change-traceSupport-16661-https://lb.drpc.live/0g-mainnet/{API_KEY}": {
+      "type": "change-traceSupport",
+      "chainId": 16661,
+      "provider": "https://lb.drpc.live/0g-mainnet/{API_KEY}",
+      "from": "debug_traceTransaction",
+      "to": "trace_transaction",
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-12T16:30:35.474Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    },
+    "change-traceSupport-33111-https://lb.drpc.live/apechain-curtis/{API_KEY}": {
+      "type": "change-traceSupport",
+      "chainId": 33111,
+      "provider": "https://lb.drpc.live/apechain-curtis/{API_KEY}",
+      "from": "debug_traceTransaction",
+      "to": null,
+      "consecutiveRuns": 1,
+      "firstSeenAt": "2026-12-12T16:30:35.474Z",
+      "lastSeenAt": "2026-12-12T16:30:35.474Z"
+    }
+  },
+  "overrideRpcs": {
+    "1": [
+      "https://mainnet.rpc.ethnodeops.xyz"
+    ],
+    "369": [
+      "https://rpc.pulsechain.com",
+      "https://pulsechain-rpc.publicnode.com",
+      "wss://pulsechain-rpc.publicnode.com",
+      "https://rpc-pulsechain.g4mm4.io"
+    ],
+    "401": [
+      "https://node2.testnet.ozonechain.io"
+    ],
+    "731": [
+      "https://vxyyv5.telcoin.network"
+    ],
+    "1030": [
+      "https://evm.confluxrpc.com"
+    ],
+    "1088": [
+      "https://andromeda.metis.io/?owner=1088",
+      "https://metis.drpc.org",
+      "wss://metis.drpc.org"
+    ],
+    "1874": [
+      "https://rpc.testnet.whitechain.io"
+    ],
+    "1875": [
+      "https://rpc.whitechain.io"
+    ],
+    "2443": [
+      "https://rpc-testnet.hausserver.xyz"
+    ],
+    "5000": [
+      "https://rpc.mantle.xyz",
+      "https://mantle-rpc.publicnode.com"
+    ],
+    "5003": [
+      "https://rpc.sepolia.mantle.xyz"
+    ],
+    "6292": [
+      "https://rpc.mayachain.io"
+    ],
+    "7741": [
+      "https://rpc.rwa-chain.io"
+    ],
+    "8453": [
+      "https://mainnet.base.org/",
+      "https://developer-access-mainnet.base.org/",
+      "https://base.gateway.tenderly.co"
+    ],
+    "9280": [
+      "https://rpc-testnet.rabbitchain.org"
+    ],
+    "26217": [
+      "https://evm.integralayer.com"
+    ],
+    "42170": [
+      "https://nova.arbitrum.io/rpc",
+      "https://arbitrum-nova.gateway.tenderly.co",
+      "https://arbitrum-nova-rpc.publicnode.com"
+    ],
+    "57057": [
+      "https://rpc-zk.tanenbaum.io/"
+    ],
+    "69797": [
+      "https://rpc.oys.bio"
+    ],
+    "77410": [
+      "https://sepolia-rpc.rwa-chain.io"
+    ],
+    "80002": [
+      "https://rpc-amoy.polygon.technology",
+      "https://polygon-amoy-bor-rpc.publicnode.com"
+    ],
+    "84532": [
+      "https://sepolia.base.org",
+      "https://base-sepolia-rpc.publicnode.com"
+    ],
+    "99901": [
+      "https://rpc.elyscan.live"
+    ],
+    "181228": [
+      "https://sepolia.hpp.io"
+    ],
+    "190415": [
+      "https://mainnet.hpp.io"
+    ],
+    "482120": [
+      "https://rpc.btcw.tech"
+    ],
+    "534352": [
+      "https://rpc.scroll.io",
+      "https://scroll.blockpi.network/v1/rpc/public",
+      "https://1rpc.io/scroll"
+    ],
+    "560048": [
+      "https://hoodi.rpc.ethnodeops.xyz"
+    ],
+    "11155111": [
+      "https://sepolia.rpc.ethnodeops.xyz"
+    ],
+    "1213549903": [
+      "https://rpc.evm.mirasmanda.uz"
+    ],
+    "1215655279": [
+      "https://rpc-uat.evm.mirasmanda.uz"
+    ],
+    "60531373273": [
+      "https://rpc.testnet.latheon.xyz"
+    ]
+  },
+  "removedOverrideRpcs": {}
+}
