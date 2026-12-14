@@ -3455,14 +3455,13 @@
     "sourcifyName": "ZetaChain: Athens Testnet",
     "supported": true,
     "discoveredBy": [
-      "blockscout",
       "chain-overrides",
       "drpc"
     ],
     "fetchContractCreationTxUsing": {
       "blockscoutApi": {
         "url": "https://testnet.zetascan.com/",
-        "proApi": true
+        "proApi": false
       }
     },
     "rpc": [
