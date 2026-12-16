@@ -364,8 +364,8 @@
     ],
     "rpc": [
       "https://rpc.syscoin.org",
-      "https://syscoin-evm.publicnode.com",
-      "https://57.rpc.thirdweb.com"
+      "https://57.rpc.thirdweb.com",
+      "https://syscoin-evm.publicnode.com"
     ]
   },
   "61": {
@@ -586,12 +586,9 @@
   },
   "106": {
     "sourcifyName": "Velas Mainnet",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "additional-chains"
-    ],
-    "rpc": [
-      "https://evmexplorer.velas.com/rpc"
     ]
   },
   "108": {
@@ -1139,32 +1136,9 @@
   },
   "300": {
     "sourcifyName": "ZKsync Era Sepolia Testnet",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
-      "blockscout",
-      "drpc",
-      "quicknode"
-    ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://zksync-sepolia.blockscout.com/",
-        "proApi": true
-      }
-    },
-    "rpc": [
-      {
-        "type": "APIKeyRPC",
-        "url": "https://lb.drpc.live/zksync-sepolia/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      },
-      {
-        "type": "APIKeyRPC",
-        "url": "https://{SUBDOMAIN}.zksync-sepolia.quiknode.pro/{API_KEY}/",
-        "apiKeyEnvName": "QUICKNODE_API_KEY",
-        "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
-        "traceSupport": "debug_traceTransaction"
-      }
+      "blockscout"
     ]
   },
   "312": {
@@ -4304,8 +4278,7 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/apechain-curtis/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "apiKeyEnvName": "DRPC_API_KEY"
       }
     ]
   },
