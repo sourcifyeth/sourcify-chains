@@ -1913,17 +1913,9 @@
   },
   "1287": {
     "sourcifyName": "Moonbase Alpha",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "drpc"
-    ],
-    "rpc": [
-      {
-        "type": "APIKeyRPC",
-        "url": "https://lb.drpc.live/moonbase-alpha/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      }
     ]
   },
   "1291": {
@@ -2788,7 +2780,8 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/peaq/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
       },
       {
         "type": "APIKeyRPC",
