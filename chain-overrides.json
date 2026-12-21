@@ -438,6 +438,23 @@
       }
     }
   },
+  "1234571": {
+    "sourcifyName": "Primium Testnet",
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": {
+        "url": "https://explorer-testnet.codexnetwork.org/"
+      }
+    }
+  },
+  "1875": {
+    "sourcifyName": "Whitechain",
+    "rpc": ["https://rpc.whitechain.io"],
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": {
+        "url": "https://explorer.whitechain.io/"
+      }
+    }
+  },
   "401": {
     "sourcifyName": "Ozone Chain Testnet",
     "rpc": ["https://node2.testnet.ozonechain.io"],
@@ -532,5 +549,20 @@
     "fetchContractCreationTxUsing": {
       "blockscoutApi": { "url": "https://blockscout-backend-uat.evm.mirasmanda.uz" }
     }
+  },
+  "69797": {
+    "sourcifyName": "OysBio Chain",
+    "rpc": ["https://rpc.oys.bio"]
+  },
+  "60531373273": {
+    "sourcifyName": "Latheon Testnet",
+    "rpc": ["https://rpc.testnet.latheon.xyz"],
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": { "url": "https://explorer.testnet.latheon.xyz/" }
+    }
+  },
+  "731": {
+    "sourcifyName": "Telcoin Network Mainnet",
+    "rpc": ["https://vxyyv5.telcoin.network"]
   }
 }

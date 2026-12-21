@@ -92,9 +92,6 @@
       "blockscoutApi": {
         "url": "https://explorer.optimism.io/",
         "proApi": true
-      },
-      "routescanApi": {
-        "type": "mainnet"
       }
     },
     "etherscanApi": {
@@ -337,10 +334,7 @@
       "nodeRealApi": {
         "url": "https://bsc-mainnet.nodereal.io/v1/${API_KEY}"
       },
-      "etherscanApi": true,
-      "routescanApi": {
-        "type": "mainnet"
-      }
+      "etherscanApi": true
     },
     "etherscanApi": {
       "supported": true,
@@ -409,7 +403,8 @@
       }
     },
     "rpc": [
-      "https://rpc.mordor.etccooperative.org"
+      "https://rpc.mordor.etccooperative.org",
+      "https://geth-mordor.etc-network.info"
     ]
   },
   "66": {
@@ -444,8 +439,7 @@
     "sourcifyName": "Astar Shibuya",
     "supported": true,
     "discoveredBy": [
-      "blockscout",
-      "quicknode"
+      "blockscout"
     ],
     "fetchContractCreationTxUsing": {
       "blockscoutApi": {
@@ -454,13 +448,9 @@
       }
     },
     "rpc": [
-      {
-        "type": "APIKeyRPC",
-        "url": "https://{SUBDOMAIN}.joc-mainnet.quiknode.pro/{API_KEY}/",
-        "apiKeyEnvName": "QUICKNODE_API_KEY",
-        "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
-        "traceSupport": "debug_traceTransaction"
-      }
+      "https://rpc-1.japanopenchain.org:8545",
+      "https://rpc-2.japanopenchain.org:8545",
+      "https://rpc-3.japanopenchain.org"
     ]
   },
   "82": {
@@ -596,13 +586,9 @@
   },
   "106": {
     "sourcifyName": "Velas Mainnet",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "additional-chains"
-    ],
-    "rpc": [
-      "https://evmexplorer.velas.com/rpc",
-      "https://explorer.velas.com/rpc"
     ]
   },
   "108": {
@@ -751,9 +737,6 @@
       "blockscoutApi": {
         "url": "https://polygon.blockscout.com/",
         "proApi": true
-      },
-      "routescanApi": {
-        "type": "mainnet"
       }
     },
     "etherscanApi": {
@@ -765,7 +748,7 @@
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/polygon/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "traceSupport": "trace_transaction"
       },
       {
         "type": "APIKeyRPC",
@@ -991,8 +974,7 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/lens/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "apiKeyEnvName": "DRPC_API_KEY"
       }
     ]
   },
@@ -1028,7 +1010,8 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/cronos-zkevm-testnet/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
       }
     ]
   },
@@ -1153,30 +1136,22 @@
   },
   "300": {
     "sourcifyName": "ZKsync Era Sepolia Testnet",
+    "supported": false,
+    "discoveredBy": [
+      "blockscout"
+    ]
+  },
+  "312": {
+    "sourcifyName": "ZKsync Era Testnet",
     "supported": true,
     "discoveredBy": [
-      "blockscout",
-      "drpc",
-      "quicknode"
+      "drpc"
     ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://zksync-sepolia.blockscout.com/",
-        "proApi": true
-      }
-    },
     "rpc": [
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/zksync-sepolia/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      },
-      {
-        "type": "APIKeyRPC",
-        "url": "https://{SUBDOMAIN}.zksync-sepolia.quiknode.pro/{API_KEY}/",
-        "apiKeyEnvName": "QUICKNODE_API_KEY",
-        "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
         "traceSupport": "debug_traceTransaction"
       }
     ]
@@ -1250,8 +1225,15 @@
     "sourcifyName": "Cronos Testnet",
     "supported": true,
     "discoveredBy": [
+      "blockscout",
       "drpc"
     ],
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": {
+        "url": "https://cronos-testnet.blockscout.com/",
+        "proApi": true
+      }
+    },
     "rpc": [
       {
         "type": "APIKeyRPC",
@@ -1293,11 +1275,6 @@
       "https://pulsechain-rpc.publicnode.com",
       {
         "url": "https://rpc.pulsechain.com",
-        "type": "BaseRPC",
-        "traceSupport": "trace_transaction"
-      },
-      {
-        "url": "https://rpc-pulsechain.g4mm4.io",
         "type": "BaseRPC",
         "traceSupport": "trace_transaction"
       }
@@ -1364,7 +1341,8 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/worldchain/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "trace_transaction"
       },
       {
         "type": "APIKeyRPC",
@@ -1499,6 +1477,16 @@
     },
     "rpc": [
       "https://rpc.eden.gateway.fm"
+    ]
+  },
+  "731": {
+    "sourcifyName": "Telcoin Network Mainnet",
+    "supported": true,
+    "discoveredBy": [
+      "chain-overrides"
+    ],
+    "rpc": [
+      "https://vxyyv5.telcoin.network"
     ]
   },
   "747": {
@@ -1655,8 +1643,7 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/stable/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "apiKeyEnvName": "DRPC_API_KEY"
       }
     ]
   },
@@ -1702,16 +1689,9 @@
     "sourcifyName": "Kaia Kairos Testnet",
     "supported": true,
     "discoveredBy": [
-      "drpc",
       "quicknode"
     ],
     "rpc": [
-      {
-        "type": "APIKeyRPC",
-        "url": "https://lb.drpc.live/klaytn-baobab/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      },
       {
         "type": "APIKeyRPC",
         "url": "https://{SUBDOMAIN}.kaia-kairos.quiknode.pro/{API_KEY}/",
@@ -1780,11 +1760,6 @@
       "chain-overrides",
       "drpc"
     ],
-    "fetchContractCreationTxUsing": {
-      "routescanApi": {
-        "type": "mainnet"
-      }
-    },
     "rpc": [
       {
         "type": "APIKeyRPC",
@@ -1931,23 +1906,16 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/moonriver/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
       }
     ]
   },
   "1287": {
     "sourcifyName": "Moonbase Alpha",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "drpc"
-    ],
-    "rpc": [
-      {
-        "type": "APIKeyRPC",
-        "url": "https://lb.drpc.live/moonbase-alpha/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      }
     ]
   },
   "1291": {
@@ -2057,8 +2025,7 @@
         "type": "APIKeyRPC",
         "url": "https://{SUBDOMAIN}.sei-pacific.quiknode.pro/{API_KEY}/",
         "apiKeyEnvName": "QUICKNODE_API_KEY",
-        "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
-        "traceSupport": "debug_traceTransaction"
+        "subDomainEnvName": "QUICKNODE_SUBDOMAIN"
       }
     ]
   },
@@ -2102,8 +2069,7 @@
         "type": "APIKeyRPC",
         "url": "https://{SUBDOMAIN}.vana-mainnet.quiknode.pro/{API_KEY}/",
         "apiKeyEnvName": "QUICKNODE_API_KEY",
-        "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
-        "traceSupport": "debug_traceTransaction"
+        "subDomainEnvName": "QUICKNODE_SUBDOMAIN"
       }
     ]
   },
@@ -2310,6 +2276,22 @@
       "https://rpc.testnet.whitechain.io"
     ]
   },
+  "1875": {
+    "sourcifyName": "Whitechain",
+    "supported": true,
+    "discoveredBy": [
+      "chain-overrides"
+    ],
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": {
+        "url": "https://explorer.whitechain.io/",
+        "proApi": false
+      }
+    },
+    "rpc": [
+      "https://rpc.whitechain.io"
+    ]
+  },
   "1890": {
     "sourcifyName": "LightLink Phoenix Mainnet",
     "supported": true,
@@ -2431,12 +2413,9 @@
       "additional-chains"
     ],
     "rpc": [
-      "https://rpc.telcoin.network",
-      "https://adiri.tel",
-      "https://node1.telcoin.network",
-      "https://node2.telcoin.network",
-      "https://node3.telcoin.network",
-      "https://node4.telcoin.network"
+      "https://rpc.adiri.tel",
+      "https://rpc.adiri.telcoin.network",
+      "https://adiri.rpc.telcoin.network"
     ]
   },
   "2020": {
@@ -2703,8 +2682,7 @@
       }
     },
     "rpc": [
-      "https://rpc-1.testnet.orbinum.io",
-      "https://rpc-2.testnet.orbinum.io"
+      "https://rpc.testnet.orbinum.io"
     ]
   },
   "2741": {
@@ -2728,6 +2706,17 @@
         "apiKeyEnvName": "DRPC_API_KEY",
         "traceSupport": "debug_traceTransaction"
       }
+    ]
+  },
+  "2800": {
+    "sourcifyName": "Aere Network",
+    "supported": true,
+    "discoveredBy": [
+      "additional-chains"
+    ],
+    "rpc": [
+      "https://rpc.aere.network",
+      "https://rpc2.aere.network"
     ]
   },
   "2818": {
@@ -3042,18 +3031,9 @@
   },
   "4460": {
     "sourcifyName": "Orderly Testnet",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "blockscout"
-    ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://testnet-explorer.orderly.org/",
-        "proApi": false
-      }
-    },
-    "rpc": [
-      "https://testnet-rpc.orderly.org"
     ]
   },
   "4663": {
@@ -3070,9 +3050,6 @@
       "blockscoutApi": {
         "url": "https://robinhoodchain.blockscout.com/",
         "proApi": true
-      },
-      "routescanApi": {
-        "type": "mainnet"
       }
     },
     "etherscanApi": {
@@ -3250,9 +3227,6 @@
       "blockscoutApi": {
         "url": "https://explorer.arc.io/",
         "proApi": true
-      },
-      "routescanApi": {
-        "type": "mainnet"
       }
     },
     "etherscanApi": {
@@ -3410,34 +3384,16 @@
   },
   "6497": {
     "sourcifyName": "Awaji",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "blockscout"
-    ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://awaji.blockscout.com/",
-        "proApi": true
-      }
-    },
-    "rpc": [
-      "https://rpc.awaji.mizuhiki.io"
     ]
   },
   "6498": {
     "sourcifyName": "Mizuhiki",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "blockscout"
-    ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://mizuhiki.blockscout.com",
-        "proApi": true
-      }
-    },
-    "rpc": [
-      "https://rpc.mizuhiki.io"
     ]
   },
   "7000": {
@@ -3465,14 +3421,13 @@
     "sourcifyName": "ZetaChain: Athens Testnet",
     "supported": true,
     "discoveredBy": [
-      "blockscout",
       "chain-overrides",
       "drpc"
     ],
     "fetchContractCreationTxUsing": {
       "blockscoutApi": {
         "url": "https://testnet.zetascan.com/",
-        "proApi": true
+        "proApi": false
       }
     },
     "rpc": [
@@ -3543,18 +3498,9 @@
   },
   "7741": {
     "sourcifyName": "RWA Chain",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "chain-overrides"
-    ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://explorer.rwa-chain.io/",
-        "proApi": false
-      }
-    },
-    "rpc": [
-      "https://rpc.rwa-chain.io"
     ]
   },
   "7771": {
@@ -3629,9 +3575,6 @@
       "blockscoutApi": {
         "url": "https://base.blockscout.com/",
         "proApi": true
-      },
-      "routescanApi": {
-        "type": "mainnet"
       }
     },
     "etherscanApi": {
@@ -3652,40 +3595,21 @@
         "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
         "traceSupport": "trace_transaction"
       },
-      "https://mainnet.base.org/",
       "https://base.gateway.tenderly.co"
     ]
   },
   "8822": {
     "sourcifyName": "IOTA EVM",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "blockscout"
-    ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://explorer.evm.iota.org/",
-        "proApi": true
-      }
-    },
-    "rpc": [
-      "https://json-rpc.evm.iotaledger.net"
     ]
   },
   "9280": {
     "sourcifyName": "Rabbit Chain Testnet",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "chain-overrides"
-    ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://explorer-testnet.rabbitchain.org/",
-        "proApi": false
-      }
-    },
-    "rpc": [
-      "https://rpc-testnet.rabbitchain.org"
     ]
   },
   "9700": {
@@ -3818,8 +3742,7 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/gnosis-chiado/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "trace_transaction"
+        "apiKeyEnvName": "DRPC_API_KEY"
       }
     ]
   },
@@ -4055,22 +3978,14 @@
     "sourcifyName": "0G Galileo Testnet",
     "supported": true,
     "discoveredBy": [
-      "drpc",
-      "quicknode"
+      "drpc"
     ],
     "rpc": [
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/0g-galileo-testnet/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      },
-      {
-        "type": "APIKeyRPC",
-        "url": "https://{SUBDOMAIN}.0g-galileo.quiknode.pro/{API_KEY}/",
-        "apiKeyEnvName": "QUICKNODE_API_KEY",
-        "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
-        "traceSupport": "debug_traceTransaction"
+        "traceSupport": "trace_transaction"
       }
     ]
   },
@@ -4078,21 +3993,13 @@
     "sourcifyName": "0G Mainnet",
     "supported": true,
     "discoveredBy": [
-      "drpc",
-      "quicknode"
+      "drpc"
     ],
     "rpc": [
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/0g-mainnet/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      },
-      {
-        "type": "APIKeyRPC",
-        "url": "https://{SUBDOMAIN}.0g-mainnet.quiknode.pro/{API_KEY}/",
-        "apiKeyEnvName": "QUICKNODE_API_KEY",
-        "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
         "traceSupport": "debug_traceTransaction"
       }
     ]
@@ -4103,17 +4010,12 @@
     "discoveredBy": [
       "drpc"
     ],
-    "fetchContractCreationTxUsing": {
-      "routescanApi": {
-        "type": "testnet"
-      }
-    },
     "rpc": [
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/holesky/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "traceSupport": "trace_transaction"
       }
     ]
   },
@@ -4129,6 +4031,36 @@
     "supported": false,
     "discoveredBy": [
       "additional-chains"
+    ]
+  },
+  "19480": {
+    "sourcifyName": "QMS Testnet",
+    "supported": true,
+    "discoveredBy": [
+      "drpc"
+    ],
+    "rpc": [
+      {
+        "type": "APIKeyRPC",
+        "url": "https://lb.drpc.live/qms-testnet/{API_KEY}",
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "trace_transaction"
+      }
+    ]
+  },
+  "20310": {
+    "sourcifyName": "Alpen Testnet III",
+    "supported": true,
+    "discoveredBy": [
+      "drpc"
+    ],
+    "rpc": [
+      {
+        "type": "APIKeyRPC",
+        "url": "https://lb.drpc.live/alpen-testnet/{API_KEY}",
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "trace_transaction"
+      }
     ]
   },
   "22776": {
@@ -4214,6 +4146,21 @@
       "deprecated"
     ]
   },
+  "29032": {
+    "sourcifyName": "Alpen",
+    "supported": true,
+    "discoveredBy": [
+      "drpc"
+    ],
+    "rpc": [
+      {
+        "type": "APIKeyRPC",
+        "url": "https://lb.drpc.live/alpen/{API_KEY}",
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "trace_transaction"
+      }
+    ]
+  },
   "31611": {
     "sourcifyName": "Mezo Testnet",
     "supported": true,
@@ -4278,18 +4225,9 @@
   },
   "33101": {
     "sourcifyName": "Zilliqa 2 Testnet",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "blockscout"
-    ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://testnet.zilliqa.blockscout.com/",
-        "proApi": true
-      }
-    },
-    "rpc": [
-      "https://api.testnet.zilliqa.com"
     ]
   },
   "33103": {
@@ -4316,8 +4254,7 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/apechain-curtis/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "apiKeyEnvName": "DRPC_API_KEY"
       }
     ]
   },
@@ -4343,19 +4280,26 @@
       }
     ]
   },
+  "33431": {
+    "sourcifyName": "Edge Testnet",
+    "supported": true,
+    "discoveredBy": [
+      "drpc"
+    ],
+    "rpc": [
+      {
+        "type": "APIKeyRPC",
+        "url": "https://lb.drpc.live/edge-testnet/{API_KEY}",
+        "apiKeyEnvName": "DRPC_API_KEY"
+      }
+    ]
+  },
   "34443": {
     "sourcifyName": "Mode",
     "supported": true,
     "discoveredBy": [
-      "blockscout",
       "drpc"
     ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://explorer.mode.network/",
-        "proApi": true
-      }
-    },
     "rpc": [
       {
         "type": "APIKeyRPC",
@@ -4444,9 +4388,6 @@
       "blockscoutApi": {
         "url": "https://arbitrum.blockscout.com/",
         "proApi": true
-      },
-      "routescanApi": {
-        "type": "mainnet"
       }
     },
     "etherscanApi": {
@@ -4820,12 +4761,22 @@
     "fetchContractCreationTxUsing": {
       "blockscoutApi": {
         "url": "https://electroneum.blockscout.com",
-        "proApi": false
+        "proApi": true
       }
     },
     "rpc": [
       "https://rpc.electroneum.com",
       "https://rpc.ankr.com/electroneum"
+    ]
+  },
+  "52401": {
+    "sourcifyName": "Quinvium",
+    "supported": true,
+    "discoveredBy": [
+      "additional-chains"
+    ],
+    "rpc": [
+      "https://rpc.quinvium.com"
     ]
   },
   "53302": {
@@ -4839,7 +4790,7 @@
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/superseed-sepolia/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "traceSupport": "trace_transaction"
       }
     ]
   },
@@ -5001,7 +4952,7 @@
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/bob/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "traceSupport": "trace_transaction"
       }
     ]
   },
@@ -5012,8 +4963,7 @@
       "additional-chains"
     ],
     "rpc": [
-      "https://eticamainnet.eticascan.org",
-      "https://eticamainnet.eticaprotocol.org"
+      "https://eticamainnet.eticascan.org"
     ]
   },
   "61900": {
@@ -5074,6 +5024,16 @@
     "rpc": [
       "https://rpc1.cheesescan.com",
       "https://rpc2.cheesescan.com"
+    ]
+  },
+  "69797": {
+    "sourcifyName": "OysBio Chain",
+    "supported": true,
+    "discoveredBy": [
+      "chain-overrides"
+    ],
+    "rpc": [
+      "https://rpc.oys.bio"
     ]
   },
   "71401": {
@@ -5271,17 +5231,11 @@
     "discoveredBy": [
       "drpc"
     ],
-    "fetchContractCreationTxUsing": {
-      "routescanApi": {
-        "type": "mainnet"
-      }
-    },
     "rpc": [
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/blast/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "apiKeyEnvName": "DRPC_API_KEY"
       }
     ]
   },
@@ -5439,16 +5393,9 @@
     "sourcifyName": "Kinetiq Elysium Testnet",
     "supported": true,
     "discoveredBy": [
-      "drpc",
       "quicknode"
     ],
     "rpc": [
-      {
-        "type": "APIKeyRPC",
-        "url": "https://lb.drpc.live/elysium-testnet/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      },
       {
         "type": "APIKeyRPC",
         "url": "https://{SUBDOMAIN}.elysium-testnet.quiknode.pro/{API_KEY}/",
@@ -5921,9 +5868,6 @@
       "blockscoutApi": {
         "url": "https://arbitrum-sepolia.blockscout.com/",
         "proApi": true
-      },
-      "routescanApi": {
-        "type": "testnet"
       }
     },
     "etherscanApi": {
@@ -5944,6 +5888,13 @@
         "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
         "traceSupport": "debug_traceTransaction"
       }
+    ]
+  },
+  "424242": {
+    "sourcifyName": "Fastex Chain testnet",
+    "supported": false,
+    "discoveredBy": [
+      "drpc"
     ]
   },
   "432201": {
@@ -6019,9 +5970,6 @@
       "blockscoutApi": {
         "url": "https://scrollscan.com",
         "proApi": true
-      },
-      "routescanApi": {
-        "type": "mainnet"
       }
     },
     "rpc": [
@@ -6180,18 +6128,9 @@
   },
   "685689": {
     "sourcifyName": "Gensyn",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "blockscout"
-    ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://gensyn-mainnet.explorer.alchemy.com/",
-        "proApi": true
-      }
-    },
-    "rpc": [
-      "https://gensyn-mainnet.g.alchemy.com/public"
     ]
   },
   "688689": {
@@ -6353,7 +6292,8 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/bob-testnet/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "trace_transaction"
       }
     ]
   },
@@ -6384,6 +6324,22 @@
     "supported": false,
     "discoveredBy": [
       "deprecated"
+    ]
+  },
+  "1234571": {
+    "sourcifyName": "Primium Testnet",
+    "supported": true,
+    "discoveredBy": [
+      "chain-overrides"
+    ],
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": {
+        "url": "https://explorer-testnet.codexnetwork.org/",
+        "proApi": false
+      }
+    },
+    "rpc": [
+      "https://node1-testnet.codexnetwork.org"
     ]
   },
   "1440000": {
@@ -6487,7 +6443,7 @@
     "fetchContractCreationTxUsing": {
       "blockscoutApi": {
         "url": "https://electroneum-testnet.blockscout.com",
-        "proApi": false
+        "proApi": true
       }
     },
     "rpc": [
@@ -6535,17 +6491,9 @@
   },
   "6281971": {
     "sourcifyName": "DogeOS Chikyu Testnet",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "drpc"
-    ],
-    "rpc": [
-      {
-        "type": "APIKeyRPC",
-        "url": "https://lb.drpc.live/dogeos-testnet/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "trace_transaction"
-      }
     ]
   },
   "7080969": {
@@ -6670,9 +6618,6 @@
       "blockscoutApi": {
         "url": "https://testnet-explorer.optimism.io/",
         "proApi": true
-      },
-      "routescanApi": {
-        "type": "testnet"
       }
     },
     "etherscanApi": {
@@ -6955,8 +6900,7 @@
         "url": "https://lb.drpc.live/aurora/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
         "traceSupport": "debug_traceTransaction"
-      },
-      "https://mainnet.aurora.dev"
+      }
     ]
   },
   "1666600000": {
@@ -7042,6 +6986,22 @@
     "supported": false,
     "discoveredBy": [
       "quicknode"
+    ]
+  },
+  "60531373273": {
+    "sourcifyName": "Latheon Testnet",
+    "supported": true,
+    "discoveredBy": [
+      "chain-overrides"
+    ],
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": {
+        "url": "https://explorer.testnet.latheon.xyz/",
+        "proApi": false
+      }
+    },
+    "rpc": [
+      "https://rpc.testnet.latheon.xyz"
     ]
   },
   "383414847825": {

@@ -29,6 +29,9 @@
   "2017": {
     "sourcifyName": "Telcoin Network Testnet"
   },
+  "2800": {
+    "sourcifyName": "Aere Network"
+  },
   "4000": {
     "sourcifyName": "Ozone Chain Mainnet"
   },
@@ -49,6 +52,9 @@
   },
   "32026": {
     "sourcifyName": "Numen Mainnet"
+  },
+  "52401": {
+    "sourcifyName": "Quinvium"
   },
   "59902": {
     "sourcifyName": "Metis Sepolia Testnet"
