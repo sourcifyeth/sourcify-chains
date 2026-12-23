@@ -4254,7 +4254,8 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/apechain-curtis/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
       }
     ]
   },
@@ -5393,9 +5394,16 @@
     "sourcifyName": "Kinetiq Elysium Testnet",
     "supported": true,
     "discoveredBy": [
+      "drpc",
       "quicknode"
     ],
     "rpc": [
+      {
+        "type": "APIKeyRPC",
+        "url": "https://lb.drpc.live/elysium-testnet/{API_KEY}",
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
+      },
       {
         "type": "APIKeyRPC",
         "url": "https://{SUBDOMAIN}.elysium-testnet.quiknode.pro/{API_KEY}/",
@@ -6826,6 +6834,16 @@
         "url": "https://lb.drpc.live/tron/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY"
       }
+    ]
+  },
+  "973164827": {
+    "sourcifyName": "MobileNode Chain",
+    "supported": true,
+    "discoveredBy": [
+      "chain-overrides"
+    ],
+    "rpc": [
+      "https://rpc.mnc.mobi/"
     ]
   },
   "999999999": {
