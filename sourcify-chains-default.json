@@ -364,8 +364,8 @@
     ],
     "rpc": [
       "https://rpc.syscoin.org",
-      "https://57.rpc.thirdweb.com",
-      "https://syscoin-evm.publicnode.com"
+      "https://syscoin-evm.publicnode.com",
+      "https://57.rpc.thirdweb.com"
     ]
   },
   "61": {
@@ -980,24 +980,9 @@
   },
   "239": {
     "sourcifyName": "TAC Mainnet",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
-      "blockscout",
-      "drpc"
-    ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://explorer.tac.build/",
-        "proApi": true
-      }
-    },
-    "rpc": [
-      {
-        "type": "APIKeyRPC",
-        "url": "https://lb.drpc.live/tac/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      }
+      "blockscout"
     ]
   },
   "240": {
@@ -1178,7 +1163,7 @@
     ]
   },
   "324": {
-    "sourcifyName": "ZKsync Era",
+    "sourcifyName": "zkSync Mainnet",
     "supported": true,
     "discoveredBy": [
       "blockscout",
@@ -2791,8 +2776,7 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/peaq/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "apiKeyEnvName": "DRPC_API_KEY"
       },
       {
         "type": "APIKeyRPC",
@@ -3384,16 +3368,34 @@
   },
   "6497": {
     "sourcifyName": "Awaji",
-    "supported": false,
+    "supported": true,
     "discoveredBy": [
       "blockscout"
+    ],
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": {
+        "url": "https://awaji.blockscout.com/",
+        "proApi": true
+      }
+    },
+    "rpc": [
+      "https://rpc.awaji.mizuhiki.io"
     ]
   },
   "6498": {
     "sourcifyName": "Mizuhiki",
-    "supported": false,
+    "supported": true,
     "discoveredBy": [
       "blockscout"
+    ],
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": {
+        "url": "https://mizuhiki.blockscout.com",
+        "proApi": true
+      }
+    },
+    "rpc": [
+      "https://rpc.mizuhiki.io"
     ]
   },
   "7000": {
@@ -3595,14 +3597,24 @@
         "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
         "traceSupport": "trace_transaction"
       },
+      "https://mainnet.base.org/",
       "https://base.gateway.tenderly.co"
     ]
   },
   "8822": {
     "sourcifyName": "IOTA EVM",
-    "supported": false,
+    "supported": true,
     "discoveredBy": [
       "blockscout"
+    ],
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": {
+        "url": "https://explorer.evm.iota.org/",
+        "proApi": true
+      }
+    },
+    "rpc": [
+      "https://json-rpc.evm.iotaledger.net"
     ]
   },
   "9280": {
@@ -4254,8 +4266,7 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/apechain-curtis/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "apiKeyEnvName": "DRPC_API_KEY"
       }
     ]
   },
@@ -4559,7 +4570,8 @@
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/etherlink/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY"
-      }
+      },
+      "https://node.mainnet.etherlink.com"
     ]
   },
   "43111": {
@@ -5236,7 +5248,8 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/blast/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
       }
     ]
   },
@@ -6394,6 +6407,21 @@
     "supported": false,
     "discoveredBy": [
       "deprecated"
+    ]
+  },
+  "3313939": {
+    "sourcifyName": "Apechain Blue",
+    "supported": true,
+    "discoveredBy": [
+      "drpc"
+    ],
+    "rpc": [
+      {
+        "type": "APIKeyRPC",
+        "url": "https://lb.drpc.live/apechain-blue/{API_KEY}",
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
+      }
     ]
   },
   "3441006": {
