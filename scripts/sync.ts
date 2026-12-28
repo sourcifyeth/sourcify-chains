@@ -634,14 +634,20 @@ export interface DroppedEtherscanKey {
 
 export const SHARED_ETHERSCAN_KEY = "ETHERSCAN_API_KEY";
 
+/** True when the chain has `etherscanApi`, or Etherscan lists it. */
+function hasEtherscanSupport(chain: ChainEntry | undefined): boolean {
+  return !!chain?.etherscanApi || !!chain?.discoveredBy?.includes("etherscan");
+}
+
 /**
  * Removes the entries of etherscan-api-keys.json for chains that Etherscan
- * dropped in this run: the baseline has `etherscanApi`, and the stabilized
- * output has no `etherscanApi` and no "etherscan" in `discoveredBy` (the chain
- * entry can also be gone). A chain that only lost its RPCs keeps "etherscan"
- * in `discoveredBy`, so its entry stays. A removal that is still pending keeps
- * `etherscanApi` in the output, so its entry stays.
- * An entry for a chain that never had `etherscanApi` in the baseline also
+ * dropped in this run: the baseline has `etherscanApi` or "etherscan" in
+ * `discoveredBy`, and the stabilized output has neither (the chain entry can
+ * also be gone). The baseline can have only "etherscan" in `discoveredBy` when
+ * the chain lost its RPCs before Etherscan dropped it. A chain that only lost
+ * its RPCs keeps "etherscan" in `discoveredBy`, so its entry stays. A removal
+ * that is still pending keeps `etherscanApi` in the output, so its entry stays.
+ * An entry for a chain that has no Etherscan support in the baseline also
  * stays: it can be an entry that was added before the chain.
  */
 export function dropEtherscanKeysWithoutSupport(
@@ -652,8 +658,7 @@ export function dropEtherscanKeysWithoutSupport(
   const kept: Record<string, string> = {};
   const removed: Array<[string, string]> = [];
   for (const [chainId, envName] of Object.entries(apiKeys)) {
-    const out = output[chainId];
-    if (baseline[chainId]?.etherscanApi && !out?.etherscanApi && !out?.discoveredBy?.includes("etherscan")) {
+    if (hasEtherscanSupport(baseline[chainId]) && !hasEtherscanSupport(output[chainId])) {
       removed.push([chainId, envName]);
     } else {
       kept[chainId] = envName;
@@ -763,7 +768,7 @@ export function buildPrDescription(
   }
 
   if (droppedEtherscanKeys.length > 0) {
-    lines.push("### 🗑️ Etherscan dropped these chains — entries removed from `etherscan-api-keys.json`");
+    lines.push("### 🗑️ Chains without Etherscan support any more — entries removed from `etherscan-api-keys.json`");
     for (const { chainId, name, envName } of droppedEtherscanKeys) {
       lines.push(`- [${chainId}] ${name} — \`${envName}\``);
     }

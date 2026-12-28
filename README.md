@@ -252,7 +252,7 @@ Every chain of the Etherscan registry needs an entry in `etherscan-api-keys.json
 
 A change of an entry on `main` (for example from the shared key to a dedicated key) reaches `sourcify-chains-default.json` the same way: the push starts the generate workflow, and the regeneration PR lists the changed `apiKeyEnvName`.
 
-When Etherscan drops a chain (the chain has no `etherscanApi` and no `etherscan` in `discoveredBy` any more), the removal of `etherscanApi` goes through the stability filter like every other removal. In the run that includes the removal, the sync step also removes the chain's entry from `etherscan-api-keys.json`, and the regeneration PR lists it. If no chain uses a dedicated name any more, its secret can be deleted. Keep this order: first remove the environment variable from every service that refers to it, then delete the secret. A service that refers to a deleted secret cannot start new instances.
+When Etherscan drops a chain (the chain has no `etherscanApi` and no `etherscan` in `discoveredBy` any more), the removal of `etherscanApi` goes through the stability filter like every other removal. The same is true when Etherscan drops a chain that has already lost its RPCs. In the run that includes the removal, the sync step also removes the chain's entry from `etherscan-api-keys.json`, and the regeneration PR lists it. If no chain uses a dedicated name any more, its secret can be deleted. Keep this order: first remove the environment variable from every service that refers to it, then delete the secret. A service that refers to a deleted secret cannot start new instances.
 
 ## Stability filtering (sync step)
 

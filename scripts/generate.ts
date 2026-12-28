@@ -818,7 +818,10 @@ async function main() {
         output[chainIdStr] = {
           sourcifyName: prev.sourcifyName,
           supported: false,
-          discoveredBy: prev.discoveredBy ?? [],
+          // Etherscan does not list the chain any more, otherwise the chain
+          // would not be here. The sync step needs this to remove the entry
+          // from etherscan-api-keys.json.
+          discoveredBy: (prev.discoveredBy ?? []).filter((source) => source !== "etherscan"),
         };
       }
     }

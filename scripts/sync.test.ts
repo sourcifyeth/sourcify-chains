@@ -1212,6 +1212,36 @@ describe("dropEtherscanKeysWithoutSupport", () => {
     assert.deepEqual(result.apiKeys, apiKeys);
   });
 
+  it("Etherscan drops a chain that lost its RPCs before → the entry is removed", () => {
+    // Moonbeam (1284): the baseline has no etherscanApi, only the source
+    const base: Snapshot = {
+      "1": baseline["1"],
+      "1284": chain({ sourcifyName: "Moonbeam Mainnet", supported: false, discoveredBy: ["etherscan"], rpc: [] }),
+    };
+    const snap: Snapshot = { "1": baseline["1"], "1284": { ...base["1284"], discoveredBy: [] } };
+    const keys = { "1": "ETHERSCAN_API_KEY_MAINNET", "1284": "ETHERSCAN_API_KEY_MOONBEAM" };
+    const pending = (consecutiveRuns: number): Record<string, PendingChange> => ({
+      "remove-discoveredBy-1284-etherscan": {
+        type: "remove-discoveredBy",
+        chainId: 1284,
+        key: "etherscan",
+        consecutiveRuns,
+        firstSeenAt: "2026-01-01T00:00:00Z",
+        lastSeenAt: "2026-01-01T00:00:00Z",
+      },
+    });
+
+    const held = dropEtherscanKeysWithoutSupport(base, buildStabilizedOutput(base, snap, pending(4)), keys);
+    assert.deepEqual(held.apiKeys, keys);
+
+    const done = dropEtherscanKeysWithoutSupport(base, buildStabilizedOutput(base, snap, pending(5)), keys);
+    assert.deepEqual(done.apiKeys, { "1": "ETHERSCAN_API_KEY_MAINNET" });
+    assert.deepEqual(
+      done.dropped.map((d) => d.chainId),
+      [1284],
+    );
+  });
+
   it("another chain still uses the env var name → envNameStillUsed", () => {
     const keys = { "8453": "ETHERSCAN_API_KEY_BASE", "84532": "ETHERSCAN_API_KEY_BASE" };
     const base: Snapshot = {

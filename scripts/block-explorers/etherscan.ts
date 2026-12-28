@@ -9,10 +9,11 @@ interface EtherscanChainEntry {
   chainid: string;
   blockexplorer: string;
   apiurl: string;
+  // 0 = offline, 1 = ok, 2 = degraded
   status: number;
 }
 
-interface EtherscanResponse {
+export interface EtherscanResponse {
   totalcount: number;
   result: EtherscanChainEntry[];
 }
@@ -21,7 +22,8 @@ const ETHERSCAN_CHAINLIST_URL = "https://api.etherscan.io/v2/chainlist";
 
 /**
  * Fetches the list of chains supported by Etherscan's unified v2 API.
- * Filters to only active chains (status === 1).
+ * Throws if the request fails, or if the list is not usable (see
+ * `buildEtherscanChains`).
  */
 export async function fetchEtherscanChains(): Promise<
   Map<number, EtherscanChainData>
@@ -36,12 +38,33 @@ export async function fetchEtherscanChains(): Promise<
     );
   }
 
-  const data = (await response.json()) as EtherscanResponse;
+  return buildEtherscanChains((await response.json()) as EtherscanResponse);
+}
+
+/**
+ * Builds the Etherscan chain map from the API response. Kept separate from the
+ * fetch so that it can be tested without network access.
+ *
+ * Skips offline chains. A degraded chain is still supported by Etherscan, so
+ * it stays.
+ *
+ * Throws if the list is missing, incomplete or has no usable chain. Etherscan
+ * can answer an error with HTTP 200 and a text in `result`. Without this check
+ * the sync would see every chain as dropped by Etherscan, and remove
+ * `etherscanApi` and the entries in etherscan-api-keys.json.
+ */
+export function buildEtherscanChains(data: EtherscanResponse): Map<number, EtherscanChainData> {
+  if (!Array.isArray(data.result)) {
+    throw new Error(`Etherscan chainlist has no chain list: ${JSON.stringify(data).slice(0, 200)}`);
+  }
+  if (data.result.length < data.totalcount) {
+    throw new Error(`Etherscan chainlist is incomplete: ${data.result.length} of ${data.totalcount} chains`);
+  }
+
   const result = new Map<number, EtherscanChainData>();
 
   for (const entry of data.result) {
-    // Only include active chains
-    if (entry.status !== 1) {
+    if (entry.status !== 1 && entry.status !== 2) {
       continue;
     }
 
@@ -55,6 +78,10 @@ export async function fetchEtherscanChains(): Promise<
       chainName: entry.chainname,
       blockExplorerUrl: entry.blockexplorer,
     });
+  }
+
+  if (result.size === 0) {
+    throw new Error("Etherscan chainlist has no usable chain");
   }
 
   return result;
