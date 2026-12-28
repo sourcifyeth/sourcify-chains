@@ -980,24 +980,9 @@
   },
   "239": {
     "sourcifyName": "TAC Mainnet",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
-      "blockscout",
-      "drpc"
-    ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://explorer.tac.build/",
-        "proApi": true
-      }
-    },
-    "rpc": [
-      {
-        "type": "APIKeyRPC",
-        "url": "https://lb.drpc.live/tac/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      }
+      "blockscout"
     ]
   },
   "240": {
@@ -1178,19 +1163,12 @@
     ]
   },
   "324": {
-    "sourcifyName": "ZKsync Era",
+    "sourcifyName": "zkSync Mainnet",
     "supported": true,
     "discoveredBy": [
-      "blockscout",
       "drpc",
       "quicknode"
     ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://zksync.blockscout.com/",
-        "proApi": true
-      }
-    },
     "rpc": [
       {
         "type": "APIKeyRPC",
@@ -2791,8 +2769,7 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/peaq/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "apiKeyEnvName": "DRPC_API_KEY"
       },
       {
         "type": "APIKeyRPC",
@@ -4028,9 +4005,12 @@
   },
   "19011": {
     "sourcifyName": "HOME Verse Mainnet",
-    "supported": false,
+    "supported": true,
     "discoveredBy": [
       "additional-chains"
+    ],
+    "rpc": [
+      "https://rpc.mainnet.oasys.homeverse.games/"
     ]
   },
   "19480": {
@@ -4254,8 +4234,7 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/apechain-curtis/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "apiKeyEnvName": "DRPC_API_KEY"
       }
     ]
   },
@@ -5236,7 +5215,8 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/blast/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
       }
     ]
   },
@@ -6394,6 +6374,21 @@
     "supported": false,
     "discoveredBy": [
       "deprecated"
+    ]
+  },
+  "3313939": {
+    "sourcifyName": "Apechain Blue",
+    "supported": true,
+    "discoveredBy": [
+      "drpc"
+    ],
+    "rpc": [
+      {
+        "type": "APIKeyRPC",
+        "url": "https://lb.drpc.live/apechain-blue/{API_KEY}",
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
+      }
     ]
   },
   "3441006": {
