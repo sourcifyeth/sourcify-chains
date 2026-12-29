@@ -2769,7 +2769,8 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/peaq/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
       },
       {
         "type": "APIKeyRPC",
@@ -3577,9 +3578,18 @@
   },
   "8822": {
     "sourcifyName": "IOTA EVM",
-    "supported": false,
+    "supported": true,
     "discoveredBy": [
       "blockscout"
+    ],
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": {
+        "url": "https://explorer.evm.iota.org/",
+        "proApi": true
+      }
+    },
+    "rpc": [
+      "https://json-rpc.evm.iotaledger.net"
     ]
   },
   "9280": {
@@ -4409,7 +4419,8 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/arbitrum-nova/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
       },
       {
         "type": "APIKeyRPC",
@@ -4537,7 +4548,8 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/etherlink/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
       }
     ]
   },
@@ -4938,12 +4950,9 @@
   },
   "61803": {
     "sourcifyName": "Etica Mainnet",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "additional-chains"
-    ],
-    "rpc": [
-      "https://eticamainnet.eticascan.org"
     ]
   },
   "61900": {
@@ -5132,12 +5141,17 @@
     "sourcifyName": "Berachain Bepolia Testnet",
     "supported": true,
     "discoveredBy": [
+      "blockscout",
       "drpc",
       "etherscan",
       "quicknode"
     ],
     "fetchContractCreationTxUsing": {
-      "etherscanApi": true
+      "etherscanApi": true,
+      "blockscoutApi": {
+        "url": "https://bera-bepolia.blockscout.com/",
+        "proApi": true
+      }
     },
     "etherscanApi": {
       "supported": true,
@@ -5163,12 +5177,17 @@
     "sourcifyName": "Berachain Mainnet",
     "supported": true,
     "discoveredBy": [
+      "blockscout",
       "drpc",
       "etherscan",
       "quicknode"
     ],
     "fetchContractCreationTxUsing": {
-      "etherscanApi": true
+      "etherscanApi": true,
+      "blockscoutApi": {
+        "url": "https://bera.blockscout.com/",
+        "proApi": true
+      }
     },
     "etherscanApi": {
       "supported": true,
@@ -5473,7 +5492,8 @@
     "sourcifyName": "Creditcoin Testnet",
     "supported": true,
     "discoveredBy": [
-      "blockscout"
+      "blockscout",
+      "drpc"
     ],
     "fetchContractCreationTxUsing": {
       "blockscoutApi": {
@@ -5482,6 +5502,12 @@
       }
     },
     "rpc": [
+      {
+        "type": "APIKeyRPC",
+        "url": "https://lb.drpc.live/creditcoin-testnet/{API_KEY}",
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
+      },
       "https://rpc.cc3-testnet.creditcoin.network"
     ]
   },
@@ -5489,7 +5515,8 @@
     "sourcifyName": "Creditcoin Devnet",
     "supported": true,
     "discoveredBy": [
-      "blockscout"
+      "blockscout",
+      "drpc"
     ],
     "fetchContractCreationTxUsing": {
       "blockscoutApi": {
@@ -5498,6 +5525,12 @@
       }
     },
     "rpc": [
+      {
+        "type": "APIKeyRPC",
+        "url": "https://lb.drpc.live/creditcoin-devnet/{API_KEY}",
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
+      },
       "https://rpc.cc3-devnet.creditcoin.network"
     ]
   },
@@ -5549,7 +5582,8 @@
     "sourcifyName": "Etherlink Shadownet",
     "supported": true,
     "discoveredBy": [
-      "blockscout"
+      "blockscout",
+      "drpc"
     ],
     "fetchContractCreationTxUsing": {
       "blockscoutApi": {
@@ -5558,6 +5592,12 @@
       }
     },
     "rpc": [
+      {
+        "type": "APIKeyRPC",
+        "url": "https://lb.drpc.live/etherlink-shadownet/{API_KEY}",
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
+      },
       "https://node.shadownet.etherlink.com"
     ]
   },
