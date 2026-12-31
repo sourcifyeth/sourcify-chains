@@ -20,6 +20,9 @@
   "1122": {
     "sourcifyName": "LuxePorts MainNet"
   },
+  "1155": {
+    "sourcifyName": "Intuition Mainnet"
+  },
   "1597": {
     "sourcifyName": "Reactive Network Mainnet"
   },
@@ -47,6 +50,9 @@
   "7672": {
     "sourcifyName": "The Root Network Porcini (Testnet)"
   },
+  "13579": {
+    "sourcifyName": "Intuition Testnet"
+  },
   "19011": {
     "sourcifyName": "HOME Verse Mainnet"
   },
@@ -67,5 +73,8 @@
   },
   "320261": {
     "sourcifyName": "Numen Testnet"
+  },
+  "13863860": {
+    "sourcifyName": "Symbiosis"
   }
 }
