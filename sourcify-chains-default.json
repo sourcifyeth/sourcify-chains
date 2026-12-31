@@ -132,7 +132,8 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/flare/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
+        "apiKeyEnvName": "DRPC_API_KEY",
+        "traceSupport": "debug_traceTransaction"
       },
       {
         "type": "APIKeyRPC",
@@ -1867,12 +1868,20 @@
       "deprecated"
     ]
   },
+  "1155": {
+    "sourcifyName": "Intuition Mainnet",
+    "supported": true,
+    "discoveredBy": [
+      "additional-chains"
+    ],
+    "rpc": [
+      "https://rpc.intuition.systems"
+    ]
+  },
   "1284": {
     "sourcifyName": "Moonbeam Mainnet",
     "supported": false,
-    "discoveredBy": [
-      "etherscan"
-    ]
+    "discoveredBy": []
   },
   "1285": {
     "sourcifyName": "Moonriver",
@@ -2560,7 +2569,8 @@
         "url": "https://lb.drpc.live/kite/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
         "traceSupport": "debug_traceTransaction"
-      }
+      },
+      "https://rpc.gokite.ai"
     ]
   },
   "2368": {
@@ -3362,16 +3372,34 @@
   },
   "6497": {
     "sourcifyName": "Awaji",
-    "supported": false,
+    "supported": true,
     "discoveredBy": [
       "blockscout"
+    ],
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": {
+        "url": "https://awaji.blockscout.com/",
+        "proApi": true
+      }
+    },
+    "rpc": [
+      "https://rpc.awaji.mizuhiki.io"
     ]
   },
   "6498": {
     "sourcifyName": "Mizuhiki",
-    "supported": false,
+    "supported": true,
     "discoveredBy": [
       "blockscout"
+    ],
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": {
+        "url": "https://mizuhiki.blockscout.com",
+        "proApi": true
+      }
+    },
+    "rpc": [
+      "https://rpc.mizuhiki.io"
     ]
   },
   "7000": {
@@ -3573,6 +3601,7 @@
         "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
         "traceSupport": "trace_transaction"
       },
+      "https://mainnet.base.org/",
       "https://base.gateway.tenderly.co"
     ]
   },
@@ -3908,6 +3937,16 @@
       "drpc"
     ]
   },
+  "13579": {
+    "sourcifyName": "Intuition Testnet",
+    "supported": true,
+    "discoveredBy": [
+      "additional-chains"
+    ],
+    "rpc": [
+      "https://testnet.rpc.intuition.systems"
+    ]
+  },
   "14601": {
     "sourcifyName": "Sonic Testnet",
     "supported": true,
@@ -4229,23 +4268,9 @@
   },
   "33111": {
     "sourcifyName": "APE Curtis",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
-      "blockscout",
-      "drpc"
-    ],
-    "fetchContractCreationTxUsing": {
-      "blockscoutApi": {
-        "url": "https://apechain-curtis.blockscout.com/",
-        "proApi": true
-      }
-    },
-    "rpc": [
-      {
-        "type": "APIKeyRPC",
-        "url": "https://lb.drpc.live/apechain-curtis/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY"
-      }
+      "blockscout"
     ]
   },
   "33139": {
@@ -5507,8 +5532,7 @@
         "url": "https://lb.drpc.live/creditcoin-testnet/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
         "traceSupport": "debug_traceTransaction"
-      },
-      "https://rpc.cc3-testnet.creditcoin.network"
+      }
     ]
   },
   "102032": {
@@ -5530,8 +5554,7 @@
         "url": "https://lb.drpc.live/creditcoin-devnet/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
         "traceSupport": "debug_traceTransaction"
-      },
-      "https://rpc.cc3-devnet.creditcoin.network"
+      }
     ]
   },
   "103090": {
@@ -5991,8 +6014,7 @@
     "discoveredBy": [
       "blockscout",
       "chain-overrides",
-      "drpc",
-      "quicknode"
+      "drpc"
     ],
     "fetchContractCreationTxUsing": {
       "blockscoutApi": {
@@ -6005,13 +6027,6 @@
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/scroll/{API_KEY}",
         "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      },
-      {
-        "type": "APIKeyRPC",
-        "url": "https://{SUBDOMAIN}.scroll-mainnet.quiknode.pro/{API_KEY}/",
-        "apiKeyEnvName": "QUICKNODE_API_KEY",
-        "subDomainEnvName": "QUICKNODE_SUBDOMAIN",
         "traceSupport": "debug_traceTransaction"
       },
       "https://rpc.scroll.io",
@@ -6715,6 +6730,16 @@
       "https://testnet.rpc.banelabs.org/"
     ]
   },
+  "13863860": {
+    "sourcifyName": "Symbiosis",
+    "supported": true,
+    "discoveredBy": [
+      "additional-chains"
+    ],
+    "rpc": [
+      "https://symbiosis.calderachain.xyz/http"
+    ]
+  },
   "16969696": {
     "sourcifyName": "Privix Chain Mainnet",
     "supported": false,
@@ -6873,12 +6898,9 @@
   },
   "973164827": {
     "sourcifyName": "MobileNode Chain",
-    "supported": true,
+    "supported": false,
     "discoveredBy": [
       "chain-overrides"
-    ],
-    "rpc": [
-      "https://rpc.mnc.mobi/"
     ]
   },
   "999999999": {
