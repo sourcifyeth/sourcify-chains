@@ -1,4 +1,12 @@
 {
+  "91342": {
+    "sourcifyName": "GIWA Sepolia Testnet",
+    "fetchContractCreationTxUsing": {
+      "blockscoutApi": {
+        "url": "https://sepolia-explorer.giwa.io/"
+      }
+    }
+  },
   "1": {
     "sourcifyName": "Ethereum Mainnet",
     "rpc": [
