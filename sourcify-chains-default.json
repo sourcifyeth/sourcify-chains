@@ -365,8 +365,8 @@
     ],
     "rpc": [
       "https://rpc.syscoin.org",
-      "https://57.rpc.thirdweb.com",
-      "https://syscoin-evm.publicnode.com"
+      "https://syscoin-evm.publicnode.com",
+      "https://57.rpc.thirdweb.com"
     ]
   },
   "61": {
@@ -2554,8 +2554,7 @@
     "sourcifyName": "KiteAI Mainnet",
     "supported": true,
     "discoveredBy": [
-      "blockscout",
-      "drpc"
+      "blockscout"
     ],
     "fetchContractCreationTxUsing": {
       "blockscoutApi": {
@@ -2564,12 +2563,6 @@
       }
     },
     "rpc": [
-      {
-        "type": "APIKeyRPC",
-        "url": "https://lb.drpc.live/kite/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      },
       "https://rpc.gokite.ai"
     ]
   },
@@ -4573,8 +4566,7 @@
       {
         "type": "APIKeyRPC",
         "url": "https://lb.drpc.live/etherlink/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
+        "apiKeyEnvName": "DRPC_API_KEY"
       }
     ]
   },
@@ -5605,8 +5597,7 @@
     "sourcifyName": "Etherlink Shadownet",
     "supported": true,
     "discoveredBy": [
-      "blockscout",
-      "drpc"
+      "blockscout"
     ],
     "fetchContractCreationTxUsing": {
       "blockscoutApi": {
@@ -5615,12 +5606,6 @@
       }
     },
     "rpc": [
-      {
-        "type": "APIKeyRPC",
-        "url": "https://lb.drpc.live/etherlink-shadownet/{API_KEY}",
-        "apiKeyEnvName": "DRPC_API_KEY",
-        "traceSupport": "debug_traceTransaction"
-      },
       "https://node.shadownet.etherlink.com"
     ]
   },
